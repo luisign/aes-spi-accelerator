@@ -56,6 +56,7 @@ module minisoc_aes_top_tb;
 
   minisoc_memory dut_mem (
     .rst_n (rst_n),
+    .aes_rst_n (rst_n),
     .mem_sel_aes_i (mem_sel),
     .mem_clk (mem_clk),
     .mem_i_data (ext_wdata),
@@ -79,7 +80,7 @@ module minisoc_aes_top_tb;
   // Contadores e utilitarios de verificacao:
   int errors;
   int checks;
-  int dly_cnt; // para que as esperas nao sejam null statement quando rodar o lint
+  int dly_cnt; // para que as esperas nao sejam null statement no lint
   int cyc_m;
   int cyc_a;
   int wd_cnt;
@@ -129,7 +130,7 @@ module minisoc_aes_top_tb;
     end
   end
 
-  // Memoria pela interface MEMORY_DATA:
+  // Memoria pela interface MEMORY DATA:
   function automatic logic [31:0] sentinel(input int a);
     logic [9:0] a10;
     a10 = a[9:0];
@@ -162,7 +163,7 @@ module minisoc_aes_top_tb;
   int sel_phase;
   task automatic set_sel(input logic v);
     int n;
-    sel_phase = (sel_phase + 4) % 17; // instante da troca varia, sempre assincrono
+    sel_phase = (sel_phase + 4) % 17;
     dly(3 + sel_phase);
     mem_sel = v;
     n = 0;
@@ -180,7 +181,7 @@ module minisoc_aes_top_tb;
   endtask
 
   // Comando do AES (dominio sys_clk):
-  logic [31:0] cfg [15]; // KEY0..3, IV0..3, CTR_HI, CTR_LO, NUM_BLOCKS, MODE, DECRYPT, EXPECT_ERROR, REGION_WORDS:
+  logic [31:0] cfg [15]; // KEY0..3, IV0..3, CTR_HI, CTR_LO, NUM_BLOCKS, MODE, DECRYPT, EXPECT_ERROR, REGION_WORDS
   logic [31:0] in_m [1024];
   logic [31:0] exp_m [1024];
 
@@ -212,7 +213,7 @@ module minisoc_aes_top_tb;
   // Carrega um caso do modelo de referencia (tb/vectors/):
   task automatic load_case(input string name);
     $readmemh({"tb/vectors/", name, "_cfg.hex"}, cfg);
-    $readmemh({"tb/vectors/", name, "_in.hex"}, in_m);
+    $readmemh({"tb/vectors/", name, "_in.hex"},  in_m);
     $readmemh({"tb/vectors/", name, "_exp.hex"}, exp_m);
   endtask
 
@@ -258,8 +259,8 @@ module minisoc_aes_top_tb;
 
     exp_bd = experr ? 9'd0 : nb[8:0];
     check_bit({name, ": ERROR"}, error, experr[0]);
-    check_bit({name, ": DONE"},  done, 1'b1);
-    check_bit({name, ": BUSY"},  busy, 1'b0);
+    check_bit({name, ": DONE"}, done, 1'b1);
+    check_bit({name, ": BUSY"}, busy, 1'b0);
     check_int({name, ": BLOCKS_DONE"}, blocks_done, exp_bd);
     check_int({name, ": latencia (ciclos)"}, c, experr ? ERROR_CYC : OVERHEAD_CYC + PER_BLOCK_CYC * nb);
 
@@ -305,16 +306,16 @@ module minisoc_aes_top_tb;
     rst_n = 1'b1;
     dly(10 * PM);
 
-    // Estado apos o reset:
+    // 1. Estado apos o reset:
     e0 = errors;
     check_bit("reset: BUSY", busy, 1'b0);
     check_bit("reset: DONE", done, 1'b0);
     check_bit("reset: ERROR", error, 1'b0);
     check_int("reset: BLOCKS_DONE", blocks_done, 0);
     check_bit("reset: posse externa", ext_own, 1'b1);
-    $display("[INFO] (1) Estado apos o reset: %0d erro(s)", errors - e0);
+    $display("[INFO] 1. Estado apos o reset: %0d erro(s)", errors - e0);
 
-    // ECB, CBC e CTR, cifra e decifra, 1, 2 e 256 blocos:
+    // 2. ECB, CBC e CTR, cifra e decifra, 1, 2 e 256 blocos:
     e0 = errors;
     for (int m = 0; m < 3; m++) begin
       for (int d = 0; d < 2; d++) begin
@@ -324,24 +325,24 @@ module minisoc_aes_top_tb;
         end
       end
     end
-    $display("[INFO] (2) ECB, CBC e CTR, cifra e decifra, 1/2/256 blocos (18 casos): %0d erro(s)", errors - e0);
+    $display("[INFO] 2. ECB, CBC e CTR, cifra e decifra, 1/2/256 blocos (18 casos): %0d erro(s)", errors - e0);
 
-    // Configuracao invalida:
+    // 3. Configuracao invalida:
     e0 = errors;
     run_case("err_nblocks0", -1);
     run_case("err_nblocks257", -1);
     run_case("err_mode6", -1);
     run_case("err_mode7", -1);
-    $display("[INFO] (3) Configuracao invalida (NUM_BLOCKS 0 e 257, MODE 6 e 7): %0d erro(s)", errors - e0);
+    $display("[INFO] 3. Configuracao invalida (NUM_BLOCKS 0 e 257, MODE 6 e 7): %0d erro(s)", errors - e0);
 
-    // Limitacao de modos PCBC, CFB e OFB:
+    // 4. Limitacao dos modos PCBC, CFB e OFB:
     e0 = errors;
     run_case("ecb_enc_2blk", 2);
     run_case("ecb_enc_2blk", 3);
     run_case("ecb_enc_2blk", 4);
-    $display("[INFO] (4) Modos nao implementados (PCBC, CFB, OFB) geram ERROR: %0d erro(s)", errors - e0);
+    $display("[INFO] 4. Modos nao implementados (PCBC, CFB, OFB) geram ERROR: %0d erro(s)", errors - e0);
 
-    // DONE, ERROR, START:
+    // 5. DONE, ERROR, START:
     e0 = errors;
     run_case("err_mode6", -1); // termina com ERROR = 1 e DONE = 1
     cyc_aes(200);
@@ -360,12 +361,12 @@ module minisoc_aes_top_tb;
     check_bit("novo START: ERROR limpo", error, 1'b0);
     check_bit("novo START: BUSY sobe", busy, 1'b1);
 
-    // START e configuracao durante BUSY:
+    // 6. START e configuracao durante BUSY:
     cyc_aes(10);
     cfg_key = 128'hDEAD; cfg_iv = 128'hBEEF; cfg_mode = 3'd0; cfg_decrypt = 1'b0;
     cfg_num_blocks = 32'd1; cfg_counter = 64'd7;
     cyc_aes(5);
-    pulse_start();
+    pulse_start(); // START durante BUSY
     cyc_aes(20);
     pulse_start();
     wait_finish(cc);
@@ -374,17 +375,17 @@ module minisoc_aes_top_tb;
     set_sel(1'b0);
     ext_read_all();
     compare_memory("durante BUSY (cbc_dec_2blk)", 8, 0);
-    $display("[INFO] (5)+(6) DONE/ERROR sticky, novo START e START/configuracao durante BUSY: %0d erro(s)", errors - e0);
+    $display("[INFO] 5. e 6. DONE, ERROR e START e START e configuracao durante BUSY: %0d erro(s)", errors - e0);
 
-    // Operacoes em sequencia, chaves e modos diferentes, sem reset:
+    // 7. Operacoes em sequencia, chaves e modos diferentes, sem reset:
     e0 = errors;
     run_case("ctr_enc_2blk", -1);
     run_case("ecb_dec_1blk", -1);
     run_case("cbc_enc_2blk", -1);
     run_case("ctr_dec_1blk", -1);
-    $display("[INFO] (7) Operacoes em sequencia sem reset: %0d erro(s)", errors - e0);
+    $display("[INFO] 7. Operacoes em sequencia sem reset: %0d erro(s)", errors - e0);
 
-    // Reset no meio de uma operacao:
+    // 8. Reset no meio de uma operacao:
     e0 = errors;
     load_case("ecb_enc_256blk");
     set_sel(1'b0);
@@ -404,7 +405,7 @@ module minisoc_aes_top_tb;
     rst_n = 1'b1;
     cyc_aes(10);
     run_case("cbc_enc_2blk", -1);
-    $display("[INFO] (8) Reset no meio de uma operacao: %0d erro(s)", errors - e0);
+    $display("[INFO] 8. Reset no meio de uma operacao: %0d erro(s)", errors - e0);
 
     // Monitores:
     check_int("mem_we_o nunca sobe com BUSY = 0", mon_we_idle, 0);
