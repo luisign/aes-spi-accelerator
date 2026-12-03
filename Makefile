@@ -5,14 +5,13 @@ SNPS_ENV = source /Tools/synopsys-scripts/snps.sh
 
 # Ferramentas:
 VCS = vcs
-SIM_DIR = sim
+SIM_DIR  = sim
 FILELIST = scripts/arquivos.f
 
-# Testbenches (modulos de topo) executados pelo pelo comando make. Cada um tem a sua pasta em sim/ com os seus logs. Para rodar so alguns:
+# Testbenches (modulos de topo) sao executados pelo comando make. Cada um tem a sua pasta em sim com os seus logs. Para rodar so alguns:
 # make TOPS=minisoc_aes_dp_tb
 # make sim_minisoc_aes_key_exp_tb (um unico testbench: lint_<tb>, compile_<tb>, sim_<tb>)
-
-TOPS ?= minisoc_aes_transforms_tb minisoc_aes_key_exp_tb minisoc_aes_dp_tb minisoc_spi_pll_tb minisoc_aes_top_tb
+TOPS ?= minisoc_aes_transforms_tb minisoc_aes_key_exp_tb minisoc_aes_dp_tb minisoc_spi_pll_tb minisoc_aes_top_tb minisoc_top_tb
 
 # Flags de compilacao:
 VCS_FLAGS = -full64 -sverilog -kdb -debug_access+all -f $(FILELIST)
@@ -20,8 +19,8 @@ VCS_FLAGS = -full64 -sverilog -kdb -debug_access+all -f $(FILELIST)
 .PHONY: all lint compile sim clean
 .PHONY: $(addprefix lint_,$(TOPS)) $(addprefix compile_,$(TOPS)) $(addprefix sim_,$(TOPS))
 
-# O comando make sozinho roda lint e simulacao de TODOS os testbenches.
-# Para na primeira falha (o make retorna erro).
+# O comando make sozinho roda lint e simulacao de todos os testbenches
+# Ele para na primeira falha com o make retornando erro
 all: lint sim
 	@echo "[make] OK: lint, compilacao e simulacao concluidos com PASS em: $(TOPS)"
 
@@ -42,7 +41,7 @@ $(addprefix compile_,$(TOPS)): compile_%:
 	@$(SNPS_ENV) && $(VCS) $(VCS_FLAGS) -top $* -Mdir=$(SIM_DIR)/$*/csrc \
 		-o $(SIM_DIR)/$*/simv -l $(SIM_DIR)/$*/compile.log
 
-# Simulacao de um testbench. Falha (make retorna erro) se a linha "PASS" nao aparecer no log.
+# Simulacao de um testbench. Falha (make retorna erro) se a linha "PASS" nao aparecer no log:
 $(addprefix sim_,$(TOPS)): sim_%: compile_%
 	@$(SNPS_ENV) && ./$(SIM_DIR)/$*/simv -l $(SIM_DIR)/$*/sim.log; \
 	if grep -q "^PASS" $(SIM_DIR)/$*/sim.log; then \
