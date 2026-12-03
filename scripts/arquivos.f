@@ -13,8 +13,10 @@ rtl/minisoc_aes/minisoc_aes_top.sv
 rtl/minisoc_mem/minisoc_memory.sv
 rtl/minisoc_pll/minisoc_pll_mock.sv
 rtl/minisoc_spi/minisoc_spi.sv
+rtl/minisoc_top.sv
 tb/minisoc_aes_transforms_tb.sv
 tb/minisoc_aes_key_exp_tb.sv
 tb/minisoc_aes_dp_tb.sv
 tb/minisoc_spi_pll_tb.sv
 tb/minisoc_aes_top_tb.sv
+tb/minisoc_top_tb.sv
