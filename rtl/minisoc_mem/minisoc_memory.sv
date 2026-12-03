@@ -1,11 +1,12 @@
 module minisoc_memory (
-  input logic rst_n,
-  input logic mem_sel_aes_i, // MEM_SEL_AES (0 = externa e 1 = AES)
+  input logic rst_n, // reset do ramo externo (mem_clk)
+  input logic aes_rst_n, // reset do ramo do AES (aes_clk)
+  input logic mem_sel_aes_i, // MEM_SEL_AES (0 = externa, 1 = AES)
 
-  // Interface externa do MEMORY_DATA:
+  // Interface externa do MEMORY DATA:
   input logic mem_clk,
   input logic [31:0] mem_i_data,
-  input logic mem_i_wr_en, // 1 = escrita e 0 = leitura
+  input logic mem_i_wr_en, // 1 = escrita, 0 = leitura
   input logic [9:0] mem_i_addr,
   output logic [31:0] mem_o_data,
 
@@ -16,20 +17,20 @@ module minisoc_memory (
   input logic aes_we_i,
   output logic [31:0] aes_rdata_o,
 
-  // Para depuracao e verificacao:
-  output logic ext_own_o, // ramo externo
-  output logic aes_own_o // ramo do AES
+  // Observacao para depuracao e verificacao:
+  output logic ext_own_o, // ramo externo habilitado
+  output logic aes_own_o // ramo do AES habilitado
 );
 
   // Mux de clock:
-  logic ext_s1_q, ext_s2_q; // mem_sel_aes_i = 0 sincronizado em mem_clk
+  logic ext_s1_q, ext_s2_q; // mem_sel_aes_i = 0, sincronizado em mem_clk
   logic aes_on_m1_q, aes_on_m2_q; // en_aes_lat sincronizado em mem_clk
-  logic en_ext_q; // habilitacao do ramo externo (tambem mem_clk)
+  logic en_ext_q; // habilitacao do ramo externo (dominio mem_clk)
 
-  logic aes_s1_q, aes_s2_q; // mem_sel_aes_i = 1 sincronizado em aes_clk
+  logic aes_s1_q, aes_s2_q; // mem_sel_aes_i = 1, sincronizado em aes_clk
   logic ext_on_s1_q, ext_on_s2_q; // en_ext_lat sincronizado em aes_clk
-  logic en_aes_q; // habilitacao do ramo do AES (sincronizado em aes_clk)
-  logic en_ext_lat, en_aes_lat; // saidas dos latches de clock gating
+  logic en_aes_q; // habilitacao do ramo do AES (dominio aes_clk)
+  logic en_ext_lat, en_aes_lat; // saidas dos latches de clock gating (abaixo)
 
   // Ramo externo (mem_clk):
   always_ff @(posedge mem_clk or negedge rst_n) begin
@@ -48,9 +49,9 @@ module minisoc_memory (
     end
   end
 
-  // Ramo do AES (aes_clk):
-  always_ff @(posedge aes_clk or negedge rst_n) begin
-    if (!rst_n) begin
+  // Ramo do AES (aes_clk)
+  always_ff @(posedge aes_clk or negedge aes_rst_n) begin
+    if (!aes_rst_n) begin
       aes_s1_q <= 1'b0;
       aes_s2_q <= 1'b0;
       ext_on_s1_q <= 1'b1;
