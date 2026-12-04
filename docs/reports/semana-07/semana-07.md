@@ -32,8 +32,8 @@ O usuário não deve mexer diretamente no sistema da criptografia AES. O sistema
 | 1 | **SPI** | `MEM_SEL_AES = 0`, a memória fica com o usuário |
 | 2 | **MEMORY DATA** | Grava os blocos de entrada na memória |
 | 3 | **SPI** | Programa `KEY0` a `KEY3` (a chave de 128 bits) |
-| 4 | **SPI** | Programa `IV0` a `IV3` (quando o modo usa IV) |
-| 5 | **SPI** | Programa `COUNTER_HI` e `COUNTER_LO` (quando necessário) |
+| 4 | **SPI** | Programa `IV0` a `IV3` (quando o modo usa IV, como o CBC e o CTR) |
+| 5 | **SPI** | Programa `COUNTER_HI` e `COUNTER_LO` (quando necessário, no modo CTR) |
 | 6 | **SPI** | Programa `NUM_BLOCKS` (de 1 a 256) |
 | 7 | **SPI** | Programa `MODE` e `DECRYPT` em `AES_CONTROL` sem `START` ainda |
 | 8 | **SPI** | Escolhe `PLL_DIV_SEL` e escreve `PLL_ENABLE = 1` |
@@ -44,7 +44,43 @@ O usuário não deve mexer diretamente no sistema da criptografia AES. O sistema
 | 13 | **SPI** | `MEM_SEL_AES = 0`, a memória volta para o usuário |
 | 14 | **MEMORY DATA** | Lê os blocos resultantes |
 
+Um exemplo de caso de uso no modo **CBC** seria:
+
+1. Pelo **SPI**, `MEM_SEL_AES = 0`, a memória é do usuário/programa;
+2. Pela **MEMORY DATA**, o usuário/programa grava 8 palavras de 32 bits nos endereços 0 a 7 da memória do MiniSoC;
+3. Pelo **SPI**, o usuário/programa escreve a chave de 128 bits;
+4. Pelo **SPI**, escreve o vetor de inicialização (IV);
+5. Não escreve os programas `COUNTER_HI` e `COUNTER_LO`, já que o modo é o **CBC**;
+6. Pelo **SPI**, o usuário/programa escreve `NUM_BLOCKS = 2`, que é a quantidade de blocos que a AES deve processar;
+7. Pelo **SPI**, o usuário/programa escreve `MODE = CBC`, `DECRYPT = 0` e `START = 0`;
+8. Pelo **SPI**, o usuário/programa liga o **PLL** (`PLL_ENABLE = 1`, com um divisor);
+9. O usuário/programa espera `PLL_LOCKED = 1`;
+10. Pelo **SPI**, `MEM_SEL_AES = 1`, a memória passa para o controle do AES;
+11. Pelo **SPI**, o usuário/programa escreve `START = 1` e o AES cifra os 2 blocos e grava o resultado nos endereços 0 a 7;
+12. Pelo **SPI**, o usuário/programa lê `AES_STATUS` até `DONE = 1`. `ERROR` deve estar em `0`;
+13. Pelo **SPI**, `MEM_SEL_AES = 0`, a memória volta para o controle do usuário/programa;
+14. Pela **MEMORY DATA**, o usuário/programa lê os endereços 0 a 7, onde está o texto cifrado.
+
 ## 4. Problemas encontrados na integração dos módulos com o módulo de topo
+
+| Problema | Correção |
+|---|---|
+| Com o PLL desligado e o AES dono da memória, o `sys_clk` parava e o ramo do AES do MUX de _clock_ não conseguia desligar, e a memória ficava presa ao AES. | A memória ganhou o sinal `aes_rst_n` ligado ao _reset_ do domínio do sistema. Ao perder o _lock_, a posse volta à interface externa. |
+| Um `START` antigo (_toggle_ em `1`) reapareceria como `START` espúrio depois de um novo _lock_. | O _toggle_ de `START` é zerado enquanto `PLL_LOCKED = 0`. |
+
+### 4.1. Limitações gerais do sistema
+
+| Item | Comportamento |
+|---|---|
+| `MODE 2`, `3` e `4` (**PCBC**, **CFB** e **OFB**, respectivamente) | Geram `ERROR`. A implementação desses modos é prevista para a semana 10 do fluxo do projeto. |
+| **CTR** | Contador de 64 bits, módulo 2^64. O estouro além dessa quantidade de bits não foi definido |
+| `VERSION` | `0x0001_0000` |
+| Quadro com `RSV = 1` | Ignorado (escrita ou leitura) |
+| _Frame_ com menos de 40 bits | É descartado |
+| `START` com **PLL** travado = `0` ou com `BUSY = 1` | É ignorado |
+| Desligar o **PLL** durante `BUSY` | Aborta a operação, e a memória fica parcial e a posse volta à interface externa |
+| Endereço não mapeado | Leitura devolve `0` e escrita é ignorada |
+| Modelo do **PLL** | Modelo RTL para integração (LIM-PLL-01), _lock_ pseudoaleatório de 16 a 47 ciclos de `clk` |
 
 ## 5. Testes feitos com `minisoc_top_tb`
 
@@ -64,5 +100,3 @@ Os resultados para o _lint_ do projeto foram os seguintes, com o comando `make` 
 | `minisoc_top_tb` | 0 | `PASS: 10319` |
 
 O _log_ completo está em `docs/reports/semana-07/semana-07-make.log`, e do _testbench_ `minisoc_top_tb` em `docs/reports/semana-07/semana-07-make-minisoc_top_tb.log`.
-
-## 7. Observações
