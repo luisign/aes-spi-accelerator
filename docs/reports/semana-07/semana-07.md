@@ -88,7 +88,7 @@ Cada caso do _testbench_ `minisoc_top_tb` roda os 14 passos e termina conferindo
 
 O _testbench_ utiliza os pinos do módulo `minisoc_top` gerando o protocolo **SPI** (Mode 0, 40 bits por comando, leitura em 2 comandos) e escreve/lê a memória pela interface **MEMORY DATA**. Ele não instancia diretamente os sinais internos, exceto em um monitor do `sys_clk`, que olha dois sinais internos (`dut.sys_clk` e `dut.pll_locked`), implementado dentro do _testbench_. Também gera três sinais de _clock_, que são: `clk` com período de 10, `mem_clk` com período de 100 e `spi_sclk` com período de 800 (a unidade é 50 ps, ou seja, 2 GHz, 200 MHz e 25 MHz). O script Python `scripts/gen_vectors.py` calcula o AES por conta própria, e foi conferido contra os vetores oficiais da FIPS-197 e da NIST. O _testbench_ lê os arquivos de `tb/vectors/`. Também possui um _watchdog_ contra travamento e termina com `$fatal` se algo falhar. Também imprime `PASS` ou `FAIL` e o número de verificações.
 
-Cada caso é definido por um conjunto de três arquivos de vetores em `tb/vectors/` (configuração, entrada e saída esperada), indicando seu modo, sentido, número de blocos, chave e IV. O divisor do **PLL** de cada caso é escolhido no próprio _testbench_. A seguir, a tabela para cada sinal de caso:
+Cada caso é definido por um conjunto de três arquivos de vetores em `tb/vectors/` (configuração, entrada e saída esperada), indicando seu modo, sentido, número de blocos, chave e IV. O divisor do **PLL** de cada caso é escolhido no próprio _testbench_. A seguir, a tabela para cada caso:
 
 | Número | Caso | Modo e sentido | Blocos | Divisor do PLL |
 |---|---|---|---|---|
@@ -124,6 +124,23 @@ Além dos casos vistos, o _testbench_ executa quatro cenários que só fazem sen
 ### 5.2. O monitor de `sys_clk`
 
 Além de todos esses casos/testes, também há um monitor que monitora o sinal de _clock_ `sys_clk`. Ele confere se o `sys_clk` bate com o **PLL** destravado, instanciando os sinais internos do `minisoc_top`.
+
+### 5.3 Injeção de defeitos
+ 
+Para saber se o _testbench_ detecta erros, foram colocados 8 defeitos no `minisoc_top` e na memória, um de cada vez, e o _testbench_ rodou de novo. O teste feito deve falhar em cada um:
+ 
+| Defeito injetado | Detectado? |
+|---|---|
+| Memória sem o _reset_ `aes_rst_n` (posse presa ao **AES**) | Sim |
+| Ramo do **AES** da memória usando o _reset_ do usuário | Sim |
+| _Toggle_ de `START` não zerado sem _lock_ | Sim |
+| _Reset_ do `sys_clk` sem considerar o _lock_ do **PLL** | Sim |
+| `START` nunca enviado ao **AES** | Sim |
+| `BLOCKS_DONE` lido sem converter de Gray para binário | Sim |
+| `DONE` lido sem passar pelos 2 _flip-flops_ de sincronização | Não |
+| `START` com um pulso a mais (2 ciclos em vez de 1 ciclo) | Não |
+
+Foram detectados 6 dos 8 defeitos. Os 2 defeitos que passaram são problemas de sincronização, que só aparecem com atrasos ou com uma ferramenta de CDC, pois a simulação do RTL não tem atrasos de fios. O segundo é inofensivo já que o **AES** ignora `START` quando está ocupado.
 
 ## 6. Execução e resultados
 
