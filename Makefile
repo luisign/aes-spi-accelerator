@@ -53,3 +53,5 @@ $(addprefix sim_,$(TOPS)): sim_%: compile_%
 # Limpeza de artefatos do VCS, DVE e Verdi:
 clean:
 	rm -rf $(SIM_DIR) csrc simv simv.daidir ucli.key DVEfiles verdiLog novas* *.fsdb *.vpd *.vcd
+
+include syn/syn.mk
