@@ -73,7 +73,7 @@ Outros detalhes do _flow_ para a síntese foram:
 
 Os resultados da síntese indicam o seguinte:
  
-- Somente o divisor /8 (250 MHz) fecha o `sys_clk`. O /4 é o mais próximo, com −1,50 nanossegundos. Nos três divisores que não fecham, o Design Compiler chega a caminhos de 3,43 a 3,53 nanossegundos, mesmo com pressão, então o limite de uma rodada do AES nesta versão é de aproxidamente 3,5 nanossegundos (ou 285 MHz);
+- Somente o divisor /8 (250 MHz) fecha o `sys_clk`. O /4 é o mais próximo, com -1,50 nanossegundos. Nos três divisores que não fecham, o Design Compiler chega a caminhos de 3,43 a 3,53 nanossegundos, mesmo com pressão, então o limite de uma rodada do AES nesta versão é de aproxidamente 3,5 nanossegundos (ou 285 MHz);
 - Mais área não comprou velocidade, já que o divisor /4 teve o caminho mais curto (3,43 nanossegundos) com mais 2,8% de área em relação ao divisor /8. O /1 e o /2 gastaram mais de 35% e mais de 39% de área e ficaram com caminhos um pouco mais longos (3,49 nanossegundos e 3,53 nanossegundos).
 - `clk` a 2 GHz falha nas quatro rodadas, sempre com os mesmos 394 caminhos violados. A folga muda de uma rodada para outra (de -0,86 a -1,18 nanossegundos) porque a otimização da ferramenta Design Compiler não é idêntica, mas o problema vem do RTL, não do `sys_clk`.
 - Como critério de aceite para esta semana, a síntese roda sem erro, não há _latch_ não intencional, e o _timing_ fecha a 250 MHz. O que não fecha (`clk` a 2 GHz e `sys_clk` em /1, /2 e /4) tem plano de correção na seção 8 deste documento.
