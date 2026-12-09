@@ -30,7 +30,7 @@ Foram feitas quatro rodadas iguais em tudo no RTL, exceto no período do `sys_cl
 | `run_div4` | /4 | 500 MHz | 2,0 ns |
 | `run_div8` | /8 | 250 MHz | 4,0 ns |
 
-Os outros _clocks_ são o `clk` 2 GHz (0,5 ns), `spi_sclk` 25 MHz (40 ns) e `mem_clk` 200 MHz (5 ns).
+Os outros _clocks_ são o `clk` 2 GHz (0,5 ns), `spi_sclk` 25 MHz (40 ns) e `mem_clk` 200 MHz (5 ns). O `sys_clk` nasce dentro do **PLL**, então é declarado como _clock_ primário no pino `u_pll/sys_clk_o`. Os quatro _clocks_ são declarados assíncronos entre si (em `set_clock_groups`). Por isso, as travessias de domínio (CDC) não entram na análise de _timing_, então a síntese não confere os caminhos que passam de um para outro. Além disso, `rst_n` é um `false_path`, ou seja, seu _timing_ não vai ser conferido na síntese também. Se fosse conferido, a ferramenta encontraria violações que não fazem sentido e gastaria área e esforço tentando corrigi-las.
 
 ## 4. Resultados
 
