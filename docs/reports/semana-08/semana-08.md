@@ -40,13 +40,59 @@ O documento de especificação _Block Guide_ não define atrasos dos pinos I/O, 
 | _Blackboxes_ da memória e do **PLL** com tempo de saída depois do _clock_ (**Tco**) de 30% do período | O **Tco** (_clock-to-output_, ou "do _clock_ até a saída") é o tempo que a saída de um bloco leva para mudar depois que a borda do _clock_ chega. A memória e o **PLL** são caixas-pretas/_blackboxes_, sem lógica por dentro. Sem esses números, a ferramenta de síntese não sabe quanto tempo o dado leva para sair da memória, nem quanto antes do _clock_ ele precisa chegar. Por isso, foi inferido que esse tempo é de 30% do período. |
 | _Blackboxes_ com tempo de preparo na entrada (**Tsu**) de 10% do período | O **Tsu** (_setup time_, ou "tempo de preparação") é o tempo que o dado precisa ficar estável antes da borda do _clock_, para o bloco conseguir capturá-lo. Como a memória é uma _blackbox_, a ferramenta de síntese não sabe esse valor, então foi inferido que é de 10% do período. |
 | Incerteza de _clock_ de 0,05 nanossegundos (_setup_) e 0,02 nanossegundos (_hold_) | O sinal de _clock_ na vida real não chega exatamente no instante ideal, ele pode adiantar ou atrasar (chama-se _jitter_/variação). A incerteza é uma margem de segurança. A ferramenta de síntese trata o _clock_ como se ele pudesse chegar um pouco pior do que o ideal, e aprova o circuito se ele funcionar assim. O valor é maior no _setup_ (0,05 nanossegundos) do que no _hold_ (0,02 nanossegundos). |
-|  |  |
-|  |  |
-|  |  |
+| _Hold_ do dispositivo externo na memória de −0,05 nanossegundos | O _hold time_ é o tempo que o dado precisa continuar estável depois da borda do _clock_. Esta premissa diz qual é esse requisito para o dispositivo externo ligado à memória. O valor é negativo (−0,05 nanossegundos), e no SDC o sinal é invertido (vira +0,05 no `set_output_delay -min`). Sem essa premissa, o _hold_ nas saídas da memória não seria verificado. |
+| Célula `NBUFFX2_RVT` | Todo sinal de entrada vem de uma célula que o dirige, e leva algum tempo para fazer um sinal subir/descer. Essa premissa diz que cada pino de entrada é dirigido por um _buffer_ `NBUFFX2_RVT`, da biblioteca. Sem ela, a ferramenta assume algum _driver_ ideal que muda o sinal instantaneamente. |
+| Carga de 10 femtofarads em `spi_miso` | Todo pino de saída liga em algo fora do chip, e isso cria uma capacitância que a saída precisa carregar. Quanto maior a carga, mais lenta é a saída. Essa premissa diz que o `spi_miso` tem 10 femtofarads. Nas saídas `mem_o_data` a carga não é repetida, porque ela está dentro do **Tco** da memória. Caso repetisse, a ferramenta somaria cerca de 2 nanossegundos de atraso e mostraria uma violação falsa nos _reports_ da síntese. |
+
+Outros detalhes do _flow_ para a síntese foram:
+- `compile_ultra -no_autoungroup` (mantém a hierarquia);
+- `set_dont_touch` nas instâncias `u_pll` e `u_mem`;
+- `set_fix_multiple_port_nets -all -buffer_constants` (para o _netlist_ sair sem `assign`);
+- `set_ungroup` em `shift_rows` e `inv_shift_rows` (esses dois módulos só têm fios, e sem dissolvê-los, a síntese iria pôr _buffers_ no caminho crítico do AES).
 
 ## 4. Resultados
 
+| Item | div1 (2 GHz) | div2 (1 GHz) | div4 (500 MHz) | div8 (250 MHz) |
+|---|:---:|:---:|:---:|:---:|
+| Erros na síntese | 0 | 0 | 0 | 0 |
+| _Latches_ na lógica sintetizada | 0 | 0 | 0 | 0 |
+| _Flip-flops_ | 2721 | 2721 | 2721 | 2721 |
+| `assign` no _netlist_ | 0 | 0 | 0 | 0 |
+| Folga do `sys_clk` | −3,07 nanossegundos | −2,61 nanossegundos | −1,50 nanossegundos | **0,00 nanossegundos** |
+| Caminhos violados no `sys_clk` | 2229 | 2220 | 1675 | 0 |
+| TNS do `sys_clk` | −3707 | −2547 | −632 | 0 |
+| Caminho crítico do `sys_clk` | 3,49 nanossegundos | 3,53 nanossegundos | 3,43 nanossegundos | 3,92 nanossegundos |
+| Folga do `clk` (394 caminhos violados) | −1,09 nanossegundos | −0,86 nanossegundos | −1,18 nanossegundos | −1,13 nanossegundos |
+| Folga do `mem_clk` | +1,95 nanossegundos | +1,95 nanossegundos | +1,95 nanossegundos | +1,95 nanossegundos |
+| Folga do `spi_sclk` | +5,54 nanossegundos | +5,54 nanossegundos | +5,54 nanossegundos | +5,54 nanossegundos |
+| Violações de _hold_ | 0 | 0 | 0 | 0 |
+| Área das células | 95.613 micrômetros quadrados | 98.120 micrômetros quadrados | 72.694 micrômetros quadrados | 70.682 micrômetros quadrados |
+| Área total (com fios estimados) | 120.654 micrômetros quadrados | 123.959 micrômetros quadrados | 97.861 micrômetros quadrados | 97.212 micrômetros quadrados |
+| Potência total (_vetorless_) | 2,25 watts | 1,13 watts | 571 miliwatts | 291 miliwatts |
+| Potência sem o **PLL** | ≈ 43 miliwatts | ≈ 29 miliwatts | ≈ 19 miliwatts | ≈ 15 miliwatts |
+
+Os resultados da síntese indicam o seguinte:
+ 
+- Somente o divisor /8 (250 MHz) fecha o `sys_clk`. O /4 é o mais próximo, com −1,50 nanossegundos. Nos três divisores que não fecham, o Design Compiler chega a caminhos de 3,43 a 3,53 nanossegundos, mesmo com pressão, então o limite de uma rodada do AES nesta versão é de ≈ 3,5 nanossegundos (≈ 285 MHz);
+- Mais área não comprou velocidade, já que o divisor /4 teve o caminho mais curto (3,43 nanossegundos) com mais 2,8% de área em relação ao divisor /8. O /1 e o /2 gastaram mais de 35% e mais de 39% de área e ficaram com caminhos um pouco mais longos (3,49 nanossegundos e 3,53 nanossegundos).
+- `clk` a 2 GHz falha nas quatro rodadas, sempre com os mesmos 394 caminhos violados. A folga muda de uma rodada para outra (de −0,86 a −1,18 nanossegundos) porque a otimização da ferramenta Design Compiler não é idêntica, mas o problema vem do RTL, não do `sys_clk`.
+- Como critério de aceite para esta semana, a síntese roda sem erro, não há _latch_ não intencional, e o _timing_ fecha a 250 MHz. O que não fecha (`clk` a 2 GHz e `sys_clk` em /1, /2 e /4) tem plano de correção na seção 8 deste documento.
+
 ## 5. Área
+
+Área das células por módulo na unidade de micrômetros quadrados:
+ 
+| Módulo | div1 | div2 | div4 | div8 |
+|---|---|---|---|---|
+| `minisoc_top` (total) | 95.613 | 98.120 | 72.694 | 70.682 |
+| `u_aes` (AES completo) | 88.079 | 90.657 | 65.163 | 63.115 |
+| `u_aes/u_core` (datapath) | 73.378 | 78.346 | 53.836 | 52.577 |
+| `u_key_exp` (expansão da chave) | 28.235 | 33.131 | 22.527 | 22.362 |
+| `u_sub_bytes` (16 S-boxes) | 18.223 | 18.277 | 11.904 | 11.703 |
+| `u_inv_sub_bytes` (16 S-boxes inversas) | 16.857 | 16.839 | 11.671 | 11.634 |
+| `u_inv_mix_columns` | 3.238 | 3.287 | 2.520 | 2.176 |
+| `u_mix_columns` | 1.844 | 1.852 | 1.551 | 1.244 |
+| `u_spi` | 7.072 | 7.004 | 7.065 | 7.099 |
 
 ## 6. Caminhos críticos
 
