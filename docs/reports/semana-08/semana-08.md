@@ -6,7 +6,31 @@ O objetivo principal é fazer a primeira síntese lógica do projeto, no módulo
 
 ## 2. Arquivos novos ou alterados
 
+| Arquivo | Função |
+|---|---|
+| `syn/scripts/run_syn.tcl` | _Script_ Tcl de síntese lógica (leitura, restrições, `compile_ultra`, saídas e relatórios/_reports_). |
+| `syn/scripts/syn_files.tcl` | Lista dos arquivos RTL que devem ser lidos na síntese. |
+| `syn/sdc/minisoc_top.sdc` | Restrições de _timing_ (_clocks_, grupos assíncronos, I/O, caixas-pretas/_blackboxes_). |
+| `syn/rtl_bb/minisoc_pll_mock_bb.sv` e `minisoc_memory_bb.sv` | _Blackboxes_ com as portas do **PLL** e da memória. |
+| `syn/syn.mk` | Alvos `make syn_run_div1`, `syn_run_div2`, `syn_run_div4`, `syn_run_div8` e `syn_all`. |
+| `syn/results/run_div8/` | _Netlist_ (`minisoc_top_netlist.v`) e SDC final da rodada que fecha o _timing_. |
+| `Makefile` | Adiciona `include syn/syn.mk` no final do arquivo. |
+| `docs/reports/semana-08/` | Este relatório. |
+
+Os _netlists_ das outras três rodadas (`run_div1`, `run_div2` e `run_div4`) e os respectivos relatórios (`qor`, `area`, `power`, `timing_*`, `violators`) são gerados pelo `make syn_all` em `syn/results/`, `syn/reports/` e `syn/logs/`, e não foram versionados neste repositório.
+
 ## 3. Relatório de síntese
+
+Foram feitas quatro rodadas iguais em tudo no RTL, exceto no período do `sys_clk`, com os divisores definidos no Block Guide:
+ 
+| Rodada | Divisor do **PLL** | `sys_clk` | Período |
+|---|---|---|---|
+| `run_div1` | /1 | 2 GHz | 0,5 ns |
+| `run_div2` | /2 | 1 GHz | 1,0 ns |
+| `run_div4` | /4 | 500 MHz | 2,0 ns |
+| `run_div8` | /8 | 250 MHz | 4,0 ns |
+
+Os outros _clocks_ são o `clk` 2 GHz (0,5 ns), `spi_sclk` 25 MHz (40 ns) e `mem_clk` 200 MHz (5 ns).
 
 ## 4. Resultados
 
