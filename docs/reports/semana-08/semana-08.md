@@ -134,10 +134,23 @@ Em cada ciclo, o dado sai do registrador `state_q`, passa por S-box/**SubBytes**
 
 ## 8. Construções ineficientes e plano de correção
 
+A tabela a seguir mostra construções ineficientes no quesito de área, _timing_, etc. no RTL que podem ser corrigidas.
+
+| Problema | Onde | Custo | Correção proposta |
+|---|---|---|---|
+| Conversão de código Gray para binário feita em `clk` e ligada direto ao MUX de leitura do **SPI** | `minisoc_top.sv` (`gray2bin`) -> `minisoc_spi.sv` (`rd_hold_q`) | Pior caminho do `clk` (com −1,13 nanossegundos na síntese do div8) | Registrar a saída do `gray2bin`. A leitura do `BLOCKS_DONE` ganha um ciclo de `clk`, o que não importa, pois um _frame_ SPI leva igual ou mais do que 1,6 microssegundo de _timing_ |
+| Decodificação de escrita dos registradores alimenta 128 _flip-flops_ de uma vez | `minisoc_spi.sv` | Os demais caminhos do `clk` (entre os 394 vistos) | Registrar o endereço decodificado (com um ciclo de _clock_ a mais) ou declarar _multicycle_ no SDC, justificado porque o barramento do _frame_ fica estável por igual ou mais que 1,6 microssegundo (40 bits × 40 nanossegundos) |
+| 11 chaves de rodada guardadas | `minisoc_aes_key_exp.sv` (`rk_q`, dá 1408 _flip-flops_) | 52% dos _flip-flops_, pois `u_key_exp` é 32% da área | Expandir a chave durante a rodada (guardar só a chave atual). Isso economiza aproximadamente 1280 _flip-flops_ (e uma estimativa de 8,5 mil micrômetros quadrados de área), mas a decifragem pede a ordem inversa, então precisa de mais controle/análise mais aprofundada sobre isso |
+| A mesma chave existe 3 vezes (`key_q` no **SPI**, `key_q` no `aes_top` e `rk[0]`) | módulo **SPI**, `aes_top` e `key_exp` | De área, aproximadamente 0,9 mil micrômetros quadrados por cópia de 128 bits (média de 6,9 micrômetros quadrados por _flip-flop_) | As cópias entre os domínios `clk` e `sys_clk` são intencionais (é estratégia de CDC), e a de `rk[0]` é redundante |
+| Cifragem e decifragem sempre presentes, em série | `minisoc_aes_dp.sv` | Caminho de 3,9 nanossegundos que provavelmente é falso, e decifra aproximadamente 19% da área | Declarar o caminho como falso no SDC, e se o AES precisar de mais velocidade, dividir a rodada em 2 estágios (perto de 2 nanossegundos, mas o custo poderia ser de 2 ciclos por rodada e mais 128 _flip-flops_ adicionais) |
+| `shift_rows` e `inv_shift_rows` só têm fios | `minisoc_aes_*_shift_rows.sv` | Buffers de passagem de aproximadamente 0,4 nanossegundos | Já resolvido no _flow_ da síntese com `set_ungroup` |
+| Saídas sem uso (por exemplo `busy_o`) | `minisoc_aes_top.sv` | Gera avisos no `check_design` e sem custo de área relevante | Remover da interface ou deixar documentado |
+
 A frequência do `sys_clk` é um dos pontos que sugerem mais atenção com o RTL, pois somente o divisor /8 (250 MHz) fecha o _timing_, e as medições mostram que o AES precisa de mais ou menos 3,5 nanossegundos por rodada. O /4 (500 MHz, 2 nanossegundos) exigiria cortar uma rodada de criptografia em 2 estágios. O /2 e o /1 exigiriam algo como 4 a 8 estágios por rodada, o que fica fora do escopo da versão do RTL atual, a não ser que seja necessário fechar o _timing_ nessas frequências.
 
 ## 9. Limitações e pontos em aberto
 
-
+- A estratégia de CDC fica fora da análise de _timing_ por causa dos grupos assíncronos, então a proteção é estrutural, do RTL feito na semana 07. É necessário conferir isso.
+- É necessária confirmação se as frequências do _Block Guide_ (`clk` a 2 GHz e os divisores do `sys_clk`) são metas obrigatórias desta etapa, e se as premissas de I/O apresentadas neste documento (30%, 10%) são aceitáveis para o projeto.
 
 ## 10. Conclusão
