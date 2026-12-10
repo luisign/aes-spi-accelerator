@@ -150,7 +150,8 @@ A frequência do `sys_clk` é um dos pontos que sugerem mais atenção com o RTL
 
 ## 9. Limitações e pontos em aberto
 
-- A estratégia de CDC fica fora da análise de _timing_ por causa dos grupos assíncronos, então a proteção é estrutural, do RTL feito na semana 07. É necessário conferir isso.
-- É necessária confirmação se as frequências do _Block Guide_ (`clk` a 2 GHz e os divisores do `sys_clk`) são metas obrigatórias desta etapa, e se as premissas de I/O apresentadas neste documento (30%, 10%) são aceitáveis para o projeto.
-
-## 10. Conclusão
+- A estratégia de CDC fica fora da análise de _timing_ por causa dos grupos assíncronos, então a proteção é estrutural, do RTL feito na semana 07. É necessário conferir isso;
+- É necessária confirmação se as frequências do _Block Guide_ (`clk` a 2 GHz e os divisores do `sys_clk`) são metas obrigatórias desta etapa, e se as premissas de I/O apresentadas neste documento (30%, 10%) são aceitáveis para o projeto;
+- Nas violações no `clk` (2 GHz), são 394 caminhos violados, com folga entre -0,86 ns e -1,18 ns, os mesmos em todas as rodadas (não dependem do divisor do PLL). A causa é a cadeia de XOR da conversão Gray para binário (`gray2bin`) somada ao multiplexador de leitura do SPI, que não cabe no período de 0,5 ns. Plano de correção: registrar a saída do `gray2bin` e a decodificação de escrita, para dividir a lógica em mais de um ciclo;
+- Na _log_ da síntese, o aviso de `max_capacitance` na rede `u_key_exp/n59`, a capacitância é 8,56 femtofarads contra o limite de 8,00 femtofarad. Aparece nas rodadas div2, div4 e div8, e não na div1. Não afeta o resultado funcional e deve ser tratado nas próximas etapas;
+- Na síntese ainda não existe _layout_, o que é tarefa de outras trilhas desse programa, então o Design Compiler estima o atraso dos fios com uma tabela da biblioteca. Em alguns módulos isso soma cerca de 0,3 a 0,5 nanossegundos já no primeiro pino. Depois do _place and route_, os atrasos reais devem ser menores.
