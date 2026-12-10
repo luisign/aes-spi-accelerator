@@ -14,6 +14,7 @@ O objetivo principal é fazer a primeira síntese lógica do projeto, no módulo
 | `syn/rtl_bb/minisoc_pll_mock_bb.sv` e `minisoc_memory_bb.sv` | _Blackboxes_ com as portas do **PLL** e da memória. |
 | `syn/syn.mk` | Alvos `make syn_run_div1`, `syn_run_div2`, `syn_run_div4`, `syn_run_div8` e `syn_all`. |
 | `syn/results/run_div8/` | _Netlist_ (`minisoc_top_netlist.v`) e SDC final da rodada que fecha o _timing_. |
+| `syn/logs/run_div1/`, `run_div2/`, `run_div4/` e `run_div8/` | _Logs_ do Design Compiler (`dc_shell.log`) de cada rodada. |
 | `Makefile` | Adiciona `include syn/syn.mk` no final do arquivo. |
 | `docs/reports/semana-08/` | Este relatório. |
 
