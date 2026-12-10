@@ -1,0 +1,896 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version X-2025.06-SP2 for linux64 - Aug 27, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Tue Dec  8 15:41:42 2026
+Hostname:           srv-microeletronica3
+CPU Model:          INTEL(R) XEON(R) GOLD 6526Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 38400 KB : Freq = 2.80 GHz
+OS:                 Linux 4.18.0-553.132.1.el8_10.x86_64
+RAM:                251 GB (Free 117 GB)
+Swap:                15 GB (Free  15 GB)
+Work Filesystem:    /home mounted to /dev/sda1
+Tmp Filesystem:     / mounted to /dev/sdb2
+Work Disk:          3724 GB (Free 2698 GB)
+Tmp Disk:            99 GB (Free  78 GB)
+
+CPU Load: 2103%, Ram Free: 117 GB, Swap Free: 15 GB, Work Disk Free: 2698 GB, Tmp Disk Free: 78 GB
+if {![info exists REPO]} { set REPO [file normalize [pwd]] }
+if {![info exists RUN_NAME]} { set RUN_NAME run_div8 }
+if {![info exists SYS_PERIOD]} { set SYS_PERIOD 4.0 }
+if {![info exists LIB_NAME]} { set LIB_NAME saed32rvt_tt1p05v25c.db }
+saed32rvt_tt1p05v25c.db
+set TOP minisoc_top
+minisoc_top
+set PDK_LIB /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm
+/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm
+set OUT $REPO/syn/results/$RUN_NAME; # netlist, .ddc e SDC final
+/home/luis.coutinho/Downloads/aes-8-4/syn/results/run_div1
+set RPT $REPO/syn/reports/$RUN_NAME; # reports
+/home/luis.coutinho/Downloads/aes-8-4/syn/reports/run_div1
+set LOG $REPO/syn/logs/$RUN_NAME; # log do dc_shell
+/home/luis.coutinho/Downloads/aes-8-4/syn/logs/run_div1
+file mkdir $OUT
+file mkdir $RPT
+file mkdir $LOG
+puts "Sintese: $RUN_NAME (sys_clk = $SYS_PERIOD ns)"
+Sintese: run_div1 (sys_clk = 0.5 ns)
+# BIBLIOTECA PDK:
+if {![file exists $PDK_LIB/$LIB_NAME]} {
+  puts "ERRO: a biblioteca nao foi encontrada: $PDK_LIB/$LIB_NAME"
+  exit 1
+}
+set target_library [list $PDK_LIB/$LIB_NAME]
+/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db
+set LIB_BASE [file rootname $LIB_NAME]
+saed32rvt_tt1p05v25c
+set link_library [list * $PDK_LIB/$LIB_NAME]
+* /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db
+define_design_lib WORK -path ./WORK
+1
+catch {set_app_var hdlin_check_no_latch true}
+0
+# LEITURA DO RTL:
+source $REPO/syn/scripts/syn_files.tcl
+/home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_sbox.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_sbox.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_sub_bytes.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_shift_rows.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_mix_columns.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_add_round_key.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_key_exp.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_dp.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_top.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_spi/minisoc_spi.sv /home/luis.coutinho/Downloads/aes-8-4/syn/rtl_bb/minisoc_pll_mock_bb.sv /home/luis.coutinho/Downloads/aes-8-4/syn/rtl_bb/minisoc_memory_bb.sv /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_top.sv
+if {![analyze -format sverilog $RTL_FILES]} { puts "ERRO: analyze falhou"; exit 1 }
+Running PRESTO HDLC
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_sbox.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_sbox.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_sub_bytes.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_shift_rows.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_mix_columns.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_add_round_key.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_key_exp.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_dp.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_top.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_spi/minisoc_spi.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/syn/rtl_bb/minisoc_pll_mock_bb.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/syn/rtl_bb/minisoc_memory_bb.sv
+Compiling source file /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_top.sv
+Presto compilation completed successfully.
+Loading db file '/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db'
+elaborate $TOP
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/gtech.db'
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/standard.sldb'
+  Loading link library 'saed32rvt_tt1p05v25c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+
+Inferred memory devices in process in routine 'minisoc_top' in file
+	 /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_top.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|    rst_clk_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  42  |
+|    rst_mem_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  48  |
+|    rst_sys_q_reg    | Flip-flop |   8   |  Y  | N  | None  | Async | N  |  60  |
+|   start_tog_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 109  |
+|   start_s3_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 115  |
+|   start_s1_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 115  |
+|   start_s2_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 115  |
+|   gray_sys_q_reg    | Flip-flop |   9   |  Y  | N  | None  | Async | N  | 186  |
+|    stat_s2_q_reg    | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 191  |
+|    gray_s1_q_reg    | Flip-flop |   9   |  Y  | N  | None  | Async | N  | 191  |
+|    gray_s2_q_reg    | Flip-flop |   9   |  Y  | N  | None  | Async | N  | 191  |
+|    stat_s1_q_reg    | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 191  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_top)
+Module: minisoc_top, Ports: 82, Input: 49, Output: 33, Inout: 0
+Module: minisoc_top, Registers: 49, Async set/reset: 49, Sync set/reset: 0
+Information: Module minisoc_top report end. (ELAB-965)
+Elaborated 1 design.
+Current design is now 'minisoc_top'.
+Information: Building the design 'minisoc_spi'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'/home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_spi/minisoc_spi.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    154     |    auto/auto     | always block at line 175 |
+|    198     |    auto/auto     | always block at line 175 |
+============================================================
+
+Inferred memory devices in process in routine 'minisoc_spi' in file
+	 /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_spi/minisoc_spi.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|   rx_shift_q_reg    | Flip-flop |  39   |  Y  | N  | None  | Async | N  |  62  |
+|    bit_cnt_q_reg    | Flip-flop |   6   |  Y  | N  | None  | Async | N  |  62  |
+|   frame_tog_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  |  75  |
+|  frame_hold_q_reg   | Flip-flop |  40   |  Y  | N  | None  | Async | N  |  75  |
+|      nop_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  91  |
+|    spi_miso_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  91  |
+|    tog_s3_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  | 114  |
+|    tog_s1_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  | 114  |
+|    tog_s2_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  | 114  |
+|    rd_hold_q_reg    | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 175  |
+|      key_q_reg      | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 175  |
+|      iv_q_reg       | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 175  |
+|  counter_hi_q_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 175  |
+|  counter_lo_q_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 175  |
+|  num_blocks_q_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 175  |
+|     mode_q_reg      | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 175  |
+|    decrypt_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 175  |
+|    mem_sel_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 175  |
+|  pll_enable_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 175  |
+|  pll_div_sel_q_reg  | Flip-flop |   2   |  Y  | N  | None  | Async | N  | 175  |
+|   aes_start_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 175  |
+==================================================================================
+Statistics for MUX_OPs
+======================================================
+| block name/line  | Inputs | Outputs | # sel inputs |
+======================================================
+| minisoc_spi/103  |   32   |    1    |      5       |
+======================================================
+Presto compilation completed successfully. (minisoc_spi)
+Module: minisoc_spi, Ports: 380, Input: 18, Output: 362, Inout: 0
+Module: minisoc_spi, Registers: 484, Async set/reset: 484, Sync set/reset: 0
+Information: Module minisoc_spi report end. (ELAB-965)
+Information: Building the design 'minisoc_pll_mock'. (HDL-193)
+Presto compilation completed successfully. (minisoc_pll_mock)
+Module: minisoc_pll_mock, Ports: 7, Input: 5, Output: 2, Inout: 0
+Module: minisoc_pll_mock, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_pll_mock report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_top'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'/home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_top.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|     83     |    auto/auto     | always block at line 80  |
+|    127     |    auto/auto     | always block at line 126 |
+|    153     |    auto/auto     | always block at line 135 |
+|    216     |    auto/auto     | always block at line 135 |
+============================================================
+
+Inferred memory devices in process in routine 'minisoc_aes_top' in file
+	 /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_top.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     state_q_reg     | Flip-flop |   4   |  Y  | N  | None  | Async | N  | 135  |
+|      key_q_reg      | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 135  |
+|     chain_q_reg     | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 135  |
+|      ctr_q_reg      | Flip-flop |  64   |  Y  | N  | None  | Async | N  | 135  |
+|     nblk_q_reg      | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 135  |
+|     mode_q_reg      | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 135  |
+|      dec_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  | 135  |
+|    blk_in_q_reg     | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 135  |
+|    blk_out_q_reg    | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 135  |
+|    blk_idx_q_reg    | Flip-flop |   8   |  Y  | N  | None  | Async | N  | 135  |
+|      cnt_q_reg      | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 135  |
+|     busy_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  | 135  |
+|     done_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  | 135  |
+|     error_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  | 135  |
+|  blocks_done_q_reg  | Flip-flop |   9   |  Y  | N  | None  | Async | N  | 135  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_top)
+Module: minisoc_aes_top, Ports: 446, Input: 391, Output: 55, Inout: 0
+Module: minisoc_aes_top, Registers: 639, Async set/reset: 639, Sync set/reset: 0
+Information: Module minisoc_aes_top report end. (ELAB-965)
+Information: Building the design 'minisoc_memory'. (HDL-193)
+Presto compilation completed successfully. (minisoc_memory)
+Module: minisoc_memory, Ports: 157, Input: 91, Output: 66, Inout: 0
+Module: minisoc_memory, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_memory report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_dp'. (HDL-193)
+
+Inferred memory devices in process in routine 'minisoc_aes_dp' in file
+	 /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_dp.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     done_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  98  |
+|     state_q_reg     | Flip-flop |  128  |  Y  | N  | None  | Async | N  |  98  |
+|     round_q_reg     | Flip-flop |   4   |  Y  | N  | None  | Async | N  |  98  |
+|      dec_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  98  |
+|     busy_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  98  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_dp)
+Module: minisoc_aes_dp, Ports: 392, Input: 261, Output: 131, Inout: 0
+Module: minisoc_aes_dp, Registers: 135, Async set/reset: 135, Sync set/reset: 0
+Information: Module minisoc_aes_dp report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_key_exp'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'/home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_key_exp.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     21     |    auto/auto     | always block at line 57 |
+===========================================================
+
+Inferred memory devices in process in routine 'minisoc_aes_key_exp' in file
+	 /home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_key_exp.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     ready_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  65  |
+|      cnt_q_reg      | Flip-flop |   4   |  Y  | N  | None  | Async | N  |  65  |
+|   expanding_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  |  65  |
+|      rk_q_reg       | Flip-flop | 1408  |  Y  | N  | None  | None  | N  |  86  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_key_exp)
+Module: minisoc_aes_key_exp, Ports: 264, Input: 135, Output: 129, Inout: 0
+Module: minisoc_aes_key_exp, Registers: 1414, Async set/reset: 6, Sync set/reset: 0
+Information: Module minisoc_aes_key_exp report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_add_round_key'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_add_round_key)
+Module: minisoc_aes_add_round_key, Ports: 384, Input: 256, Output: 128, Inout: 0
+Module: minisoc_aes_add_round_key, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_add_round_key report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_sub_bytes'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_sub_bytes)
+Module: minisoc_aes_sub_bytes, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_sub_bytes, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_sub_bytes report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_shift_rows'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_shift_rows)
+Module: minisoc_aes_shift_rows, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_shift_rows, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_shift_rows report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_mix_columns'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_mix_columns)
+Module: minisoc_aes_mix_columns, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_mix_columns, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_mix_columns report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_shift_rows'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_shift_rows)
+Module: minisoc_aes_inv_shift_rows, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_shift_rows, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_shift_rows report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_sub_bytes'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_sub_bytes)
+Module: minisoc_aes_inv_sub_bytes, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_sub_bytes, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_sub_bytes report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_mix_columns'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_mix_columns)
+Module: minisoc_aes_inv_mix_columns, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_mix_columns, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_mix_columns report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_sbox'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'/home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_sbox.sv'
+==========================================================
+|    Line    |  full/ parallel  |     block location     |
+==========================================================
+|     7      |    user/user     | always block at line 6 |
+==========================================================
+Presto compilation completed successfully. (minisoc_aes_sbox)
+Module: minisoc_aes_sbox, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: minisoc_aes_sbox, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_sbox report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_sbox'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'/home/luis.coutinho/Downloads/aes-8-4/rtl/minisoc_aes/minisoc_aes_inv_sbox.sv'
+==========================================================
+|    Line    |  full/ parallel  |     block location     |
+==========================================================
+|     7      |    user/user     | always block at line 6 |
+==========================================================
+Presto compilation completed successfully. (minisoc_aes_inv_sbox)
+Module: minisoc_aes_inv_sbox, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: minisoc_aes_inv_sbox, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_sbox report end. (ELAB-965)
+1
+current_design $TOP
+Current design is 'minisoc_top'.
+{minisoc_top}
+if {![link]} { puts "ERRO: link falhou"; exit 1 }
+
+  Linking design 'minisoc_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (16 designs)              /home/luis.coutinho/Downloads/aes-8-4/syn/work/run_div1/minisoc_top.db, etc
+  saed32rvt_tt1p05v25c (library) /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db
+
+Information: Summary of messages issued during linking: (LINK-1806)
+No messages were issued during linking.
+uniquify
+Information: Uniquified 2 instances of design 'minisoc_aes_add_round_key'. (OPT-1056)
+Information: Uniquified 20 instances of design 'minisoc_aes_sbox'. (OPT-1056)
+Information: Uniquified 16 instances of design 'minisoc_aes_inv_sbox'. (OPT-1056)
+1
+# BLACKBOXES (BB):
+set_dont_touch [get_cells {u_pll u_mem}]
+1
+check_design -summary > $RPT/check_design_pre.rpt
+check_design >> $RPT/check_design_pre.rpt
+# RESTRICOES:
+source -echo -verbose $REPO/syn/sdc/minisoc_top.sdc
+if {![info exists SYS_PERIOD]} { set SYS_PERIOD 4.0 }
+# PERIODOS:
+set CLK_PERIOD 0.5; # clk de 2 GHz (REQ-CLK-01)
+0.5
+set SPI_PERIOD 40.0; # spi_sclk de 25 MHz (REQ-SPI-01)
+40.0
+set MEM_PERIOD 5.0; # mem_clk de 200 MHz
+5.0
+# PREMISSAS (explicadas no relatorio da semana):
+set IO_FRAC 0.30; # atraso de entrada/saida nos pinos = 30% do periodo do clock
+0.30
+set TCO_FRAC 0.30; # blackbox: clock -> saida = 30% do periodo
+0.30
+set TSU_FRAC 0.10; # blackbox: setup na entrada = 10% do periodo
+0.10
+set UNC_SETUP 0.05; # incerteza de clock (setup) em nanossegundos
+0.05
+set UNC_HOLD 0.02; # incerteza de clock (hold) em nanossegundos
+0.02
+set TH_EXT -0.05; # hold do dispositivo externo nos caminhos mem_clk
+-0.05
+# Hold externo -0.05 => set_output_delay -min = +0.05 (o sinal é invertido):
+set OUT_MIN_MEM [expr {-1.0*$TH_EXT}]
+0.05
+set LOAD_FF 10.0; # carga nas saidas, em fF (unidade da biblioteca SAED32 = fF)
+10.0
+# CLOCKS:
+create_clock -name clk -period $CLK_PERIOD [get_ports clk]
+1
+create_clock -name spi_sclk -period $SPI_PERIOD [get_ports spi_sclk]
+1
+create_clock -name mem_clk -period $MEM_PERIOD [get_ports mem_clk]
+1
+create_clock -name sys_clk -period $SYS_PERIOD [get_pins u_pll/sys_clk_o]
+1
+set_clock_uncertainty -setup $UNC_SETUP [get_clocks *]
+1
+set_clock_uncertainty -hold  $UNC_HOLD  [get_clocks *]
+1
+# Os 4 grupos de clocks assincronos, que cobre as travessias de dominio (CDC):
+set_clock_groups -asynchronous \
+  -group [get_clocks clk] \
+  -group [get_clocks sys_clk] \
+  -group [get_clocks spi_sclk] \
+  -group [get_clocks mem_clk]
+1
+# RESET (rst_n:):
+set_false_path -from [get_ports rst_n]
+1
+# SPI:
+set_input_delay -clock spi_sclk -max [expr {$IO_FRAC*$SPI_PERIOD}] [get_ports {spi_cs_n spi_mosi}]
+1
+set_input_delay -clock spi_sclk -min 0.0 [get_ports {spi_cs_n spi_mosi}]
+1
+set_output_delay -clock spi_sclk -max [expr {$IO_FRAC*$SPI_PERIOD}] [get_ports spi_miso]
+1
+set_output_delay -clock spi_sclk -min 0.0 [get_ports spi_miso]
+1
+# MEMORY DATA:
+set_input_delay -clock mem_clk -max [expr {$IO_FRAC*$MEM_PERIOD}] [get_ports {mem_i_data[*] mem_i_wr_en mem_i_addr[*]}]
+1
+set_input_delay -clock mem_clk -min 0.0 [get_ports {mem_i_data[*] mem_i_wr_en mem_i_addr[*]}]
+1
+set_output_delay -clock mem_clk -max [expr {$IO_FRAC*$MEM_PERIOD}] [get_ports {mem_o_data[*]}]
+1
+set_output_delay -clock mem_clk -min $OUT_MIN_MEM [get_ports {mem_o_data[*]}]
+1
+# BOUNDARIES DAS BLACKBOXES (BB):
+# Memoria, lado mem_clk
+set_output_delay -clock mem_clk -max [expr {$TSU_FRAC*$MEM_PERIOD}] [get_pins {u_mem/mem_i_data[*] u_mem/mem_i_wr_en u_mem/mem_i_addr[*]}]
+1
+set_output_delay -clock mem_clk -min $OUT_MIN_MEM [get_pins {u_mem/mem_i_data[*] u_mem/mem_i_wr_en u_mem/mem_i_addr[*]}]
+1
+set_input_delay -clock mem_clk -max [expr {$TCO_FRAC*$MEM_PERIOD}] [get_pins {u_mem/mem_o_data[*]}]
+1
+set_input_delay -clock mem_clk -min 0.0 [get_pins {u_mem/mem_o_data[*]}]
+1
+# Memoria, lado sys_clk (AES):
+set_output_delay -clock sys_clk -max [expr {$TSU_FRAC*$SYS_PERIOD}] [get_pins {u_mem/aes_addr_i[*] u_mem/aes_wdata_i[*] u_mem/aes_we_i}]
+1
+set_output_delay -clock sys_clk -min 0.0 [get_pins {u_mem/aes_addr_i[*] u_mem/aes_wdata_i[*] u_mem/aes_we_i}]
+1
+set_input_delay -clock sys_clk -max [expr {$TCO_FRAC*$SYS_PERIOD}] [get_pins {u_mem/aes_rdata_o[*]}]
+1
+set_input_delay -clock sys_clk -min 0.0 [get_pins {u_mem/aes_rdata_o[*]}]
+1
+# PLL (referencia clk):
+set_output_delay -clock clk -max [expr {$TSU_FRAC*$CLK_PERIOD}] [get_pins {u_pll/enable_i u_pll/div_sel_i[*]}]
+1
+set_output_delay -clock clk -min 0.0 [get_pins {u_pll/enable_i u_pll/div_sel_i[*]}]
+1
+set_input_delay -clock clk -max [expr {$TCO_FRAC*$CLK_PERIOD}] [get_pins {u_pll/locked_o}]
+1
+set_input_delay -clock clk -min 0.0 [get_pins {u_pll/locked_o}]
+1
+set _data_in [remove_from_collection [all_inputs] [get_ports {clk spi_sclk mem_clk}]]
+{rst_n spi_cs_n spi_mosi mem_i_data[31] mem_i_data[30] mem_i_data[29] mem_i_data[28] mem_i_data[27] mem_i_data[26] mem_i_data[25] mem_i_data[24] mem_i_data[23] mem_i_data[22] mem_i_data[21] mem_i_data[20] mem_i_data[19] mem_i_data[18] mem_i_data[17] mem_i_data[16] mem_i_data[15] mem_i_data[14] mem_i_data[13] mem_i_data[12] mem_i_data[11] mem_i_data[10] mem_i_data[9] mem_i_data[8] mem_i_data[7] mem_i_data[6] mem_i_data[5] mem_i_data[4] mem_i_data[3] mem_i_data[2] mem_i_data[1] mem_i_data[0] mem_i_wr_en mem_i_addr[9] mem_i_addr[8] mem_i_addr[7] mem_i_addr[6] mem_i_addr[5] mem_i_addr[4] mem_i_addr[3] mem_i_addr[2] mem_i_addr[1] mem_i_addr[0]}
+if {[catch {set_driving_cell -lib_cell NBUFFX2_RVT -pin Y $_data_in} _e]} {
+  puts "AVISO(SDC): set_driving_cell nao aplicado: $_e"
+}
+Warning: Design rule attributes from the driving cell will be set on the port 'rst_n'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'spi_cs_n'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'spi_mosi'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[31]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[30]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[29]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[28]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[27]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[26]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[25]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[24]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[23]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[22]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[21]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[20]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[19]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[18]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[17]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[16]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[15]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[14]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[13]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[12]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[11]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[10]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[9]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[8]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[7]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[6]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[5]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[4]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[3]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[2]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[1]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[0]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_wr_en'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[9]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[8]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[7]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[6]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[5]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[4]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[3]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[2]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[1]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[0]'. (UID-401)
+set_load $LOAD_FF [get_ports spi_miso]
+1
+1
+check_timing > $RPT/check_timing_pre.rpt
+# SINTESE:
+if {[catch {set _wires [get_cells {u_aes/u_core/u_shift_rows u_aes/u_core/u_inv_shift_rows}]
+            set_ungroup $_wires
+            puts "INFO(syn): hierarquias de fios dissolvidas: [sizeof_collection $_wires]"} _e]} {
+  puts "AVISO(syn): set_ungroup nao aplicado: $_e"
+}
+INFO(syn): hierarquias de fios dissolvidas: 2
+# Limpeza da netlist:
+set_fix_multiple_port_nets -all -buffer_constants
+1
+# Diagnostico: quantas celulas estao com dont_touch (esperado: so u_pll e u_mem):
+if {[catch {puts "INFO(syn): celulas dont_touch = [sizeof_collection [get_cells -hierarchical * -filter {dont_touch==true}]]"} _e]} {
+  puts "INFO(syn): contagem dont_touch indisponivel: $_e"
+}
+INFO(syn): celulas dont_touch = 2
+# -no_autoungroup:
+compile_ultra -no_autoungroup
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/dw_foundation.sldb'
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Performing leakage power optimization. (PWR-850)
+CPU Load: 35%, Ram Free: 116 GB, Swap Free: 15 GB, Work Disk Free: 2698 GB, Tmp Disk Free: 78 GB
+Analyzing: "/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db"
+Library analysis succeeded.
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | X-2025.06-DWBB_202506.2 |     *     |
+| Licensed DW Building Blocks        | X-2025.06-DWBB_202506.2 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                                               |
+| Command Line | compile_ultra -no_autoungroup                                                     |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 38108                                  |
+| Number of User Hierarchies                              | 48                                     |
+| Sequential Cell Count                                   | 2721                                   |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 5                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 4                                      |
+| Number of Dont Touch Cells                              | 18681                                  |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 2                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+----------------------------------------------------------------------------------------------------
+| Variables                                               | Value                                  |
+----------------------------------------------------------------------------------------------------
+| set_fix_multiple_port_nets                              | -all -buffer_constants                 |
+====================================================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 271 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+  Simplifying Design 'minisoc_top'
+
+Loaded alib file './alib-52/saed32rvt_tt1p05v25c.db.alib'
+CPU Load: 33%, Ram Free: 116 GB, Swap Free: 15 GB, Work Disk Free: 2698 GB, Tmp Disk Free: 78 GB
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'minisoc_aes_key_exp'
+Information: Added key list 'DesignWare' to design 'minisoc_aes_key_exp'. (DDB-72)
+  Processing 'minisoc_aes_top'
+Information: Added key list 'DesignWare' to design 'minisoc_aes_top'. (DDB-72)
+ Implement Synthetic for 'minisoc_aes_top'.
+  Processing 'minisoc_spi'
+Information: Added key list 'DesignWare' to design 'minisoc_spi'. (DDB-72)
+ Implement Synthetic for 'minisoc_spi'.
+  Processing 'minisoc_aes_inv_sbox_0'
+  Processing 'minisoc_aes_mix_columns'
+  Processing 'minisoc_aes_inv_mix_columns'
+  Processing 'minisoc_top'
+  Processing 'minisoc_aes_dp'
+Information: Added key list 'DesignWare' to design 'minisoc_aes_dp'. (DDB-72)
+  Processing 'minisoc_aes_sbox_0'
+  Processing 'minisoc_aes_add_round_key_0'
+  Processing 'minisoc_aes_inv_sub_bytes'
+  Processing 'minisoc_aes_sub_bytes'
+  Processing 'minisoc_aes_inv_shift_rows'
+  Processing 'minisoc_aes_shift_rows'
+CPU Load: 35%, Ram Free: 116 GB, Swap Free: 15 GB, Work Disk Free: 2698 GB, Tmp Disk Free: 78 GB
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: The library cell 'PMT3_RVT' in the library 'saed32rvt_tt1p05v25c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_RVT' in the library 'saed32rvt_tt1p05v25c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_RVT' in the library 'saed32rvt_tt1p05v25c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_RVT' in the library 'saed32rvt_tt1p05v25c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_RVT' in the library 'saed32rvt_tt1p05v25c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_RVT' in the library 'saed32rvt_tt1p05v25c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+Information: Ungrouping hierarchy u_aes/u_core/u_shift_rows. (OPT-772)
+Information: Ungrouping hierarchy u_aes/u_core/u_inv_shift_rows. (OPT-772)
+Information: Complementing port 'spi_miso' in design 'minisoc_spi'.
+	 The new name of the port is 'spi_miso_BAR'. (OPT-319)
+Information: Complementing port 'mem_addr_o[1]' in design 'minisoc_aes_top'.
+	 The new name of the port is 'mem_addr_o[1]_BAR'. (OPT-319)
+Information: Complementing port 'mem_addr_o[0]' in design 'minisoc_aes_top'.
+	 The new name of the port is 'mem_addr_o[0]_BAR'. (OPT-319)
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+  Mapping Optimization (Phase 3)
+  Mapping Optimization (Phase 4)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:01:30  113555.9      6.85    8466.2    1496.0                           20069904384.0000
+    0:01:31  113507.8      6.85    8459.3    1492.8                           20063721472.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Constant Register Removal
+  -----------------------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Isolate Ports
+  -----------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:01:41   98769.3     10.95    7809.4    3505.3                           12898501632.0000
+    0:01:47   98636.6      4.37    5279.7    1126.7                           12811553792.0000
+    0:01:47   98636.6      4.37    5279.7    1126.7                           12811553792.0000
+    0:01:48   98407.6      4.37    5250.8     912.9                           12801490944.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+    0:01:49   98407.6      4.37    5250.8     912.9                           12801490944.0000
+    0:01:50   98407.6      4.37    5250.8     912.9                           12801490944.0000
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:01:53   98092.7      4.36    4707.2     778.4                           12602263552.0000
+    0:01:55   97397.9      4.28    4457.9     668.0                           12401872896.0000
+    0:01:56   97358.8      4.15    4432.8     472.3                           12388237312.0000
+    0:01:56   97358.8      4.15    4432.8     472.3                           12388237312.0000
+    0:01:56   97358.8      4.15    4432.8     472.3                           12388237312.0000
+    0:01:56   97358.8      4.15    4432.8     472.3                           12388237312.0000
+    0:01:57   97299.3      4.15    4380.5     399.5                           12202896384.0000
+    0:01:57   97299.3      4.15    4380.5     399.5                           12202896384.0000
+    0:02:08   97453.0      3.54    4307.0     378.3                           12272634880.0000
+    0:02:08   97453.0      3.54    4307.0     378.3                           12272634880.0000
+    0:02:08   97453.0      3.54    4307.0     378.3                           12272634880.0000
+    0:02:08   97453.6      3.54    4306.7     378.2                           12272955392.0000
+    0:02:08   97453.3      3.54    4306.5     375.6                           12272941056.0000
+    0:02:08   97453.6      3.53    4306.3     375.6                           12273056768.0000
+    0:02:08   97455.6      3.52    4304.6     375.6                           12273570816.0000
+    0:02:08   97456.1      3.51    4304.2     375.6                           12273891328.0000
+    0:02:08   97459.9      3.50    4297.9     375.6                           12274365440.0000
+    0:02:08   97464.2      3.50    4295.3     375.6                           12274791424.0000
+    0:02:08   97466.3      3.49    4294.9     375.6                           12275346432.0000
+    0:02:08   97538.7      3.49    4274.6     375.6                           12277511168.0000
+    0:02:08   97538.7      3.49    4274.6     375.6                           12277511168.0000
+    0:02:08   97538.2      3.48    4272.4     375.6                           12277348352.0000
+    0:02:09   97541.0      3.47    4272.2     370.8                           12278205440.0000
+    0:02:09   97543.0      3.47    4272.1     370.8                           12278718464.0000
+    0:02:09   97544.8      3.45    4272.0     370.8                           12278934528.0000
+    0:02:09   97546.8      3.45    4271.5     370.8                           12279447552.0000
+    0:02:09   97546.8      3.45    4271.4     370.8                           12279447552.0000
+    0:02:09   97546.8      3.45    4271.4     370.8                           12279447552.0000
+    0:02:09   97547.1      3.44    4271.4     370.8                           12279868416.0000
+    0:02:09   97548.6      3.43    4271.3     363.7                           12280069120.0000
+    0:02:09   97548.6      3.43    4271.3     363.7                           12280069120.0000
+    0:02:09   97548.6      3.43    4271.3     363.7                           12280069120.0000
+
+
+  Beginning Design Rule Fixing  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:02:09   97548.6      3.43    4271.3     363.7                           12280069120.0000
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+    0:02:10   97721.4      3.33    4223.8       0.0                           12338082816.0000
+    0:02:11   97640.1      3.33    4204.8       0.0                           12299539456.0000
+    0:02:11   97640.1      3.33    4204.8       0.0                           12299539456.0000
+    0:02:13   97666.0      3.31    4166.4       0.0                           12301329408.0000
+    0:02:13   97666.0      3.31    4166.4       0.0                           12301329408.0000
+    0:02:13   97666.0      3.31    4166.4       0.0                           12301329408.0000
+    0:02:13   97665.8      3.31    4165.4       0.0                           12301248512.0000
+    0:02:13   97667.5      3.30    4165.3       0.0                           12301505536.0000
+    0:02:13   97667.5      3.30    4164.9       0.0                           12301145088.0000
+    0:02:13   97669.3      3.30    4164.9       0.0                           12301361152.0000
+    0:02:13   97669.3      3.30    4164.9       0.0                           12301361152.0000
+    0:02:13   97669.3      3.30    4164.9       0.0                           12301361152.0000
+    0:02:13   97669.1      3.30    4164.5       0.0                           12301280256.0000
+    0:02:13   97669.1      3.30    4164.4       0.0                           12301280256.0000
+    0:02:13   97669.3      3.29    4164.1       0.0                           12301502464.0000
+    0:02:14   97666.3      3.29    4154.3       6.7                           12301137920.0000
+    0:02:14   97665.8      3.29    4153.4       6.7                           12300975104.0000
+    0:02:14   97665.3      3.29    4153.4       9.8                           12300654592.0000
+    0:02:14   97665.3      3.28    4153.3       9.8                           12300654592.0000
+    0:02:14   97670.6      3.28    4247.9       9.8                           12299962368.0000
+    0:02:14   97670.6      3.28    4247.9       9.8                           12299962368.0000
+    0:02:14   97670.3      3.28    4247.4       9.8                           12299881472.0000
+    0:02:14   97670.3      3.28    4247.4       9.8                           12299881472.0000
+    0:02:14   97670.1      3.28    4247.3       9.8                           12299799552.0000
+    0:02:14   97670.1      3.28    4247.3       9.8                           12299799552.0000
+    0:02:14   97668.0      3.27    4244.2       9.8                           12298126336.0000
+    0:02:14   97668.0      3.26    4244.2       9.8                           12298126336.0000
+    0:02:14   97660.4      3.27    4243.8       9.8                           12296243200.0000
+    0:02:14   97658.4      3.25    4243.5       9.8                           12295788544.0000
+    0:02:14   97682.8      3.25    4242.7       9.8                           12297313280.0000
+    0:02:15   97699.1      3.25    4217.0       9.8                           12299821056.0000
+    0:02:15   97711.5      3.24    4216.2       9.8                           12301085696.0000
+    0:02:15   97715.3      3.23    4206.7       9.8                           12301465600.0000
+    0:02:15   97715.3      3.23    4206.7       9.8                           12301465600.0000
+    0:02:15   97715.3      3.23    4206.7       9.8                           12301465600.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:02:15   97715.3      3.23    4206.7       9.8                           12301465600.0000
+    0:02:21   95873.0      3.23    4026.6       1.5                           10524824576.0000
+    0:02:21   95873.0      3.23    4026.6       1.5                           10524824576.0000
+    0:02:22   95873.5      3.23    4027.1       1.5                           10524955648.0000
+    0:02:24   95472.2      3.23    3875.0       1.5                           10393376768.0000
+    0:02:25   95460.0      3.15    3833.5       1.5 u_aes/u_core/state_q_reg[29]/D 10366241792.0000
+    0:02:26   95557.4      3.11    3829.4       1.5 u_aes/u_core/state_q_reg[84]/D 10397061120.0000
+    0:02:26   95642.0      3.09    3826.9       1.5 u_aes/u_core/state_q_reg[92]/D 10425987072.0000
+    0:02:27   95734.0      3.08    3824.4       0.0                           10457824256.0000
+    0:02:27   95734.0      3.08    3824.4       0.0                           10457824256.0000
+    0:02:27   95734.0      3.08    3824.3       0.0                           10457824256.0000
+    0:02:27   95734.0      3.08    3824.3       0.0                           10457824256.0000
+    0:02:28   95734.0      3.08    3824.3       0.0                           10457824256.0000
+    0:02:28   95734.0      3.08    3824.3       0.0                           10457824256.0000
+    0:02:29   95712.2      3.07    3800.1       0.0                           10444124160.0000
+    0:02:29   95707.3      3.07    3793.5       0.0                           10440582144.0000
+    0:02:29   95707.3      3.07    3793.5       0.0                           10440582144.0000
+    0:02:29   95707.3      3.07    3793.5       0.0                           10440582144.0000
+    0:02:30   95613.0      3.07    3785.8       0.0                           10389278720.0000
+CPU Load: 35%, Ram Free: 116 GB, Swap Free: 15 GB, Work Disk Free: 2698 GB, Tmp Disk Free: 78 GB
+Loading db file '/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'minisoc_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'u_aes/u_core/u_key_exp/clk': 2209 load(s), 1 driver(s)
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated black box outputs. (PWR-428)
+CPU Load: 37%, Ram Free: 116 GB, Swap Free: 15 GB, Work Disk Free: 2698 GB, Tmp Disk Free: 78 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+# SAIDAS:
+change_names -rules verilog -hierarchy
+1
+write -format verilog -hierarchy -output $OUT/${TOP}_netlist.v
+Writing verilog file '/home/luis.coutinho/Downloads/aes-8-4/syn/results/run_div1/minisoc_top_netlist.v'.
+1
+write -format ddc -hierarchy -output $OUT/${TOP}.ddc
+Writing ddc file '/home/luis.coutinho/Downloads/aes-8-4/syn/results/run_div1/minisoc_top.ddc'.
+1
+write_sdc -nosplit $OUT/${TOP}.sdc
+1
+# REPORTS:
+report_lib $LIB_BASE > $RPT/lib_info.rpt
+check_design > $RPT/check_design.rpt
+check_timing > $RPT/check_timing.rpt
+report_clock -skew -attributes > $RPT/clocks.rpt
+report_qor > $RPT/qor.rpt
+report_area -hierarchy -nosplit > $RPT/area.rpt
+report_reference -nosplit > $RPT/reference.rpt
+report_constraint -all_violators -nosplit > $RPT/violators.rpt
+report_timing -delay_type max -max_paths 10 -nosplit -input_pins > $RPT/timing_setup_top10.rpt
+report_timing -delay_type min -max_paths 5 -nosplit > $RPT/timing_hold.rpt
+foreach c {clk sys_clk spi_sclk mem_clk} {
+  catch {report_timing -delay_type max -group $c -max_paths 3 -nosplit -input_pins > $RPT/timing_setup_$c.rpt}
+}
+# POTENCIA ESTIMADA:
+report_power -hierarchy -nosplit > $RPT/power.rpt
+# VERIFICACOES AUTOMATICAS (LATCHES E BB'S):
+set nlat [sizeof_collection [all_registers -level_sensitive]]
+0
+set nff  [sizeof_collection [all_registers -edge_triggered]]
+2721
+set f [open $RPT/summary.txt w]
+file15
+puts $f "run=$RUN_NAME sys_clk_period_ns=$SYS_PERIOD lib=$LIB_NAME"
+puts $f "latches_na_logica_sintetizada=$nlat"
+puts $f "flip_flops=$nff"
+close $f
+puts "=== Latches na logica sintetizada: $nlat   Flip-flops: $nff ==="
+=== Latches na logica sintetizada: 0   Flip-flops: 2721 ===
+puts "=== Fim da sintese. Resultados em $OUT ==="
+=== Fim da sintese. Resultados em /home/luis.coutinho/Downloads/aes-8-4/syn/results/run_div1 ===
+exit 0
+
+Memory usage for this session 423 Mbytes.
+Memory usage for this session including child processes 423 Mbytes.
+CPU usage for this session 212 seconds ( 0.06 hours ).
+Elapsed time for this session 215 seconds ( 0.06 hours ).
+
+Thank you...
