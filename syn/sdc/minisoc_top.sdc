@@ -13,7 +13,7 @@ set UNC_SETUP 0.05; # incerteza de clock (setup) em nanossegundos
 set UNC_HOLD 0.02; # incerteza de clock (hold) em nanossegundos
 set TH_EXT -0.05; # hold do dispositivo externo nos caminhos mem_clk
 
-# Hold externo -0.05 => set_output_delay -min = +0.05 (o sinal é invertido):
+# Hold externo -0.05 => set_output_delay -min = +0.05 (o sinal e invertido):
 set OUT_MIN_MEM [expr {-1.0*$TH_EXT}]
 
 set LOAD_FF 10.0; # carga nas saidas, em fF (unidade da biblioteca SAED32 = fF)
