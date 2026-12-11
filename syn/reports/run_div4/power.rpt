@@ -1,0 +1,137 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+Warning: Design has unannotated black box outputs. (PWR-428)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:51:56 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+minisoc_top            140000            saed32rvt_tt1p05v25c
+minisoc_spi            8000              saed32rvt_tt1p05v25c
+minisoc_aes_top        70000             saed32rvt_tt1p05v25c
+minisoc_aes_dp         70000             saed32rvt_tt1p05v25c
+minisoc_aes_key_exp    35000             saed32rvt_tt1p05v25c
+minisoc_aes_add_round_key_1 8000         saed32rvt_tt1p05v25c
+minisoc_aes_sub_bytes  16000             saed32rvt_tt1p05v25c
+minisoc_aes_mix_columns 8000             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sub_bytes 16000          saed32rvt_tt1p05v25c
+minisoc_aes_inv_mix_columns 8000         saed32rvt_tt1p05v25c
+minisoc_aes_sbox_19    8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_15 8000             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_0 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_1 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_2 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_3 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_4 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_5 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_6 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_7 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_8 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_9 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_10 8000             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_11 8000             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_12 8000             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_13 8000             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_14 8000             saed32rvt_tt1p05v25c
+minisoc_aes_sbox_0     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_1     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_2     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_3     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_4     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_5     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_6     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_7     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_8     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_9     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_10    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_11    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_12    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_13    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_14    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_15    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_16    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_17    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_18    8000              saed32rvt_tt1p05v25c
+minisoc_aes_add_round_key_0 8000         saed32rvt_tt1p05v25c
+
+
+Global Operating Voltage = 1.05 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+minisoc_top                            5.51e+05 1.29e+04 6.66e+09 5.71e+05 100.0
+  u_mem (minisoc_memory)                  7.496    0.000    0.000    7.496   0.0
+  u_aes (minisoc_aes_top)                 0.182 7.19e+03 5.91e+09 1.31e+04   2.3
+    u_core (minisoc_aes_dp)            2.78e-02 5.06e+03 4.94e+09 1.00e+04   1.8
+      u_inv_mix_columns (minisoc_aes_inv_mix_columns)    0.000    0.000 2.92e+08  292.012   0.1
+      u_ark_round (minisoc_aes_add_round_key_0)    0.000    0.000 6.67e+07   66.671   0.0
+      u_inv_sub_bytes (minisoc_aes_inv_sub_bytes)    0.000    0.000 7.31e+08  731.286   0.1
+        g_inv_sbox_15__u_inv_sbox (minisoc_aes_inv_sbox_0)    0.000    0.000 4.57e+07   45.673   0.0
+        g_inv_sbox_14__u_inv_sbox (minisoc_aes_inv_sbox_1)    0.000    0.000 4.58e+07   45.808   0.0
+        g_inv_sbox_13__u_inv_sbox (minisoc_aes_inv_sbox_2)    0.000    0.000 4.59e+07   45.863   0.0
+        g_inv_sbox_12__u_inv_sbox (minisoc_aes_inv_sbox_3)    0.000    0.000 4.56e+07   45.619   0.0
+        g_inv_sbox_11__u_inv_sbox (minisoc_aes_inv_sbox_4)    0.000    0.000 4.58e+07   45.784   0.0
+        g_inv_sbox_10__u_inv_sbox (minisoc_aes_inv_sbox_5)    0.000    0.000 4.56e+07   45.642   0.0
+        g_inv_sbox_9__u_inv_sbox (minisoc_aes_inv_sbox_6)    0.000    0.000 4.56e+07   45.619   0.0
+        g_inv_sbox_8__u_inv_sbox (minisoc_aes_inv_sbox_7)    0.000    0.000 4.56e+07   45.619   0.0
+        g_inv_sbox_7__u_inv_sbox (minisoc_aes_inv_sbox_8)    0.000    0.000 4.57e+07   45.670   0.0
+        g_inv_sbox_6__u_inv_sbox (minisoc_aes_inv_sbox_9)    0.000    0.000 4.56e+07   45.568   0.0
+        g_inv_sbox_5__u_inv_sbox (minisoc_aes_inv_sbox_10)    0.000    0.000 4.59e+07   45.863   0.0
+        g_inv_sbox_4__u_inv_sbox (minisoc_aes_inv_sbox_11)    0.000    0.000 4.56e+07   45.649   0.0
+        g_inv_sbox_3__u_inv_sbox (minisoc_aes_inv_sbox_12)    0.000    0.000 4.57e+07   45.674   0.0
+        g_inv_sbox_2__u_inv_sbox (minisoc_aes_inv_sbox_13)    0.000    0.000 4.57e+07   45.668   0.0
+        g_inv_sbox_1__u_inv_sbox (minisoc_aes_inv_sbox_14)    0.000    0.000 4.58e+07   45.784   0.0
+        g_inv_sbox_0__u_inv_sbox (minisoc_aes_inv_sbox_15)    0.000    0.000 4.58e+07   45.784   0.0
+      u_mix_columns (minisoc_aes_mix_columns)    0.000    0.000 1.85e+08  185.401   0.0
+      u_sub_bytes (minisoc_aes_sub_bytes)    0.000    0.000 8.76e+08  876.250   0.2
+        g_sbox_15__u_sbox (minisoc_aes_sbox_0)    0.000    0.000 5.60e+07   56.026   0.0
+        g_sbox_14__u_sbox (minisoc_aes_sbox_1)    0.000    0.000 5.50e+07   54.977   0.0
+        g_sbox_13__u_sbox (minisoc_aes_sbox_2)    0.000    0.000 5.30e+07   52.962   0.0
+        g_sbox_12__u_sbox (minisoc_aes_sbox_3)    0.000    0.000 5.25e+07   52.503   0.0
+        g_sbox_11__u_sbox (minisoc_aes_sbox_4)    0.000    0.000 5.37e+07   53.746   0.0
+        g_sbox_10__u_sbox (minisoc_aes_sbox_5)    0.000    0.000 5.55e+07   55.470   0.0
+        g_sbox_9__u_sbox (minisoc_aes_sbox_6)    0.000    0.000 5.85e+07   58.459   0.0
+        g_sbox_8__u_sbox (minisoc_aes_sbox_7)    0.000    0.000 5.52e+07   55.178   0.0
+        g_sbox_7__u_sbox (minisoc_aes_sbox_8)    0.000    0.000 5.39e+07   53.949   0.0
+        g_sbox_6__u_sbox (minisoc_aes_sbox_9)    0.000    0.000 5.44e+07   54.391   0.0
+        g_sbox_5__u_sbox (minisoc_aes_sbox_10)    0.000    0.000 5.51e+07   55.091   0.0
+        g_sbox_4__u_sbox (minisoc_aes_sbox_11)    0.000    0.000 5.40e+07   54.047   0.0
+        g_sbox_3__u_sbox (minisoc_aes_sbox_12)    0.000    0.000 5.40e+07   53.990   0.0
+        g_sbox_2__u_sbox (minisoc_aes_sbox_13)    0.000    0.000 5.30e+07   53.007   0.0
+        g_sbox_1__u_sbox (minisoc_aes_sbox_14)    0.000    0.000 5.66e+07   56.622   0.0
+        g_sbox_0__u_sbox (minisoc_aes_sbox_15)    0.000    0.000 5.53e+07   55.317   0.0
+      u_ark_load (minisoc_aes_add_round_key_1)    0.000    0.000 7.62e+07   76.243   0.0
+      u_key_exp (minisoc_aes_key_exp)     0.000 4.61e+03 2.45e+09 7.06e+03   1.2
+        g_sub_word_3__u_sbox (minisoc_aes_sbox_16)    0.000    0.000 5.08e+07   50.816   0.0
+        g_sub_word_2__u_sbox (minisoc_aes_sbox_17)    0.000    0.000 5.08e+07   50.816   0.0
+        g_sub_word_1__u_sbox (minisoc_aes_sbox_18)    0.000    0.000 5.09e+07   50.888   0.0
+        g_sub_word_0__u_sbox (minisoc_aes_sbox_19)    0.000    0.000 5.09e+07   50.888   0.0
+  u_pll (minisoc_pll_mock)             5.51e+05    0.000    0.000 5.51e+05  96.6
+  u_spi (minisoc_spi)                    59.194 5.31e+03 6.96e+08 6.06e+03   1.1
+1

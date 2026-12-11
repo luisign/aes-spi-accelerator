@@ -1,0 +1,115 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -group mem_clk
+        -max_paths 3
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:49:01 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_mem/mem_o_data[2]
+              (internal path startpoint clocked by mem_clk)
+  Endpoint: mem_o_data[2]
+            (output port clocked by mem_clk)
+  Path Group: mem_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock mem_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  input external delay                      1.50       1.50 r
+  u_mem/mem_o_data[2] (minisoc_memory)      0.00       1.50 r
+  mem_o_data[2] (out)                       0.00       1.50 r
+  data arrival time                                    1.50
+
+  clock mem_clk (rise edge)                 5.00       5.00
+  clock network delay (ideal)               0.00       5.00
+  clock uncertainty                        -0.05       4.95
+  output external delay                    -1.50       3.45
+  data required time                                   3.45
+  ------------------------------------------------------------
+  data required time                                   3.45
+  data arrival time                                   -1.50
+  ------------------------------------------------------------
+  slack (MET)                                          1.95
+
+
+  Startpoint: u_mem/mem_o_data[1]
+              (internal path startpoint clocked by mem_clk)
+  Endpoint: mem_o_data[1]
+            (output port clocked by mem_clk)
+  Path Group: mem_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock mem_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  input external delay                      1.50       1.50 r
+  u_mem/mem_o_data[1] (minisoc_memory)      0.00       1.50 r
+  mem_o_data[1] (out)                       0.00       1.50 r
+  data arrival time                                    1.50
+
+  clock mem_clk (rise edge)                 5.00       5.00
+  clock network delay (ideal)               0.00       5.00
+  clock uncertainty                        -0.05       4.95
+  output external delay                    -1.50       3.45
+  data required time                                   3.45
+  ------------------------------------------------------------
+  data required time                                   3.45
+  data arrival time                                   -1.50
+  ------------------------------------------------------------
+  slack (MET)                                          1.95
+
+
+  Startpoint: u_mem/mem_o_data[0]
+              (internal path startpoint clocked by mem_clk)
+  Endpoint: mem_o_data[0]
+            (output port clocked by mem_clk)
+  Path Group: mem_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock mem_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  input external delay                      1.50       1.50 r
+  u_mem/mem_o_data[0] (minisoc_memory)      0.00       1.50 r
+  mem_o_data[0] (out)                       0.00       1.50 r
+  data arrival time                                    1.50
+
+  clock mem_clk (rise edge)                 5.00       5.00
+  clock network delay (ideal)               0.00       5.00
+  clock uncertainty                        -0.05       4.95
+  output external delay                    -1.50       3.45
+  data required time                                   3.45
+  ------------------------------------------------------------
+  data required time                                   3.45
+  data arrival time                                   -1.50
+  ------------------------------------------------------------
+  slack (MET)                                          1.95
+
+
+1

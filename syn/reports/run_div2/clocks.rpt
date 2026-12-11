@@ -1,0 +1,38 @@
+ 
+****************************************
+Report : clocks
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:49:00 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+clk              0.50   {0 0.25}                      {clk}
+mem_clk          5.00   {0 2.5}                       {mem_clk}
+spi_sclk        40.00   {0 20}                        {spi_sclk}
+sys_clk          1.00   {0 0.5}                       {u_pll/sys_clk_o}
+--------------------------------------------------------------------------------
+ 
+****************************************
+Report : clock_skew
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:49:00 2026
+****************************************
+
+                 Rise      Fall  Min Rise  Min fall        Uncertainty
+Object          Delay     Delay     Delay     Delay     Plus      Minus
+--------------------------------------------------------------------------------
+clk                 -         -         -         -      0.02      0.05
+spi_sclk            -         -         -         -      0.02      0.05
+mem_clk             -         -         -         -      0.02      0.05
+sys_clk             -         -         -         -      0.02      0.05
+1
