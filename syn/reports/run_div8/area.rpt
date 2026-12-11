@@ -1,0 +1,89 @@
+ 
+****************************************
+Report : area
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:54:39 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+
+Number of ports:                         3932
+Number of nets:                         30529
+Number of cells:                        25978
+Number of combinational cells:          23208
+Number of sequential cells:              2723
+Number of macros/black boxes:               0
+Number of buf/inv:                       2652
+Number of references:                      17
+
+Combinational area:              52022.768869
+Buf/Inv area:                     3760.060530
+Noncombinational area:           18658.744658
+Macro/Black Box area:                0.000000
+Net Interconnect area:           26530.155334
+
+Total cell area:                 70681.513527
+Total area:                      97211.668860
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  ---------------------------
+minisoc_top                       70681.5135    100.0    118.6852    348.6856  0.0000  minisoc_top
+u_aes                             63114.8841     89.3   5989.6658   4548.1611  0.0000  minisoc_aes_top
+u_aes/u_core                      52577.0572     74.4   1642.2786    970.3218  0.0000  minisoc_aes_dp
+u_aes/u_core/u_ark_load             422.8956      0.6    422.8956      0.0000  0.0000  minisoc_aes_add_round_key_1
+u_aes/u_core/u_ark_round            422.8956      0.6    422.8956      0.0000  0.0000  minisoc_aes_add_round_key_0
+u_aes/u_core/u_inv_mix_columns     2176.2351      3.1   2176.2351      0.0000  0.0000  minisoc_aes_inv_mix_columns
+u_aes/u_core/u_inv_sub_bytes      11633.6958     16.5      0.0000      0.0000  0.0000  minisoc_aes_inv_sub_bytes
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_0__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_15
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_10__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_5
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_11__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_4
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_12__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_3
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_13__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_2
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_14__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_1
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_15__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_0
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_1__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_14
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_2__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_13
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_3__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_12
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_4__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_11
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_10
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_6__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_9
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_7__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_8
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_8__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_7
+u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_9__u_inv_sbox   727.1060     1.0   727.1060     0.0000 0.0000 minisoc_aes_inv_sbox_6
+u_aes/u_core/u_key_exp            22362.3850     31.6  10096.3787   9346.4001  0.0000  minisoc_aes_key_exp
+u_aes/u_core/u_key_exp/g_sub_word_0__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_19
+u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_18
+u_aes/u_core/u_key_exp/g_sub_word_2__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_17
+u_aes/u_core/u_key_exp/g_sub_word_3__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_16
+u_aes/u_core/u_mix_columns         1243.5266      1.8   1243.5266      0.0000  0.0000  minisoc_aes_mix_columns
+u_aes/u_core/u_sub_bytes          11702.8230     16.6      0.0000      0.0000  0.0000  minisoc_aes_sub_bytes
+u_aes/u_core/u_sub_bytes/g_sbox_0__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_15
+u_aes/u_core/u_sub_bytes/g_sbox_10__u_sbox   730.1557     1.0   730.1557     0.0000 0.0000 minisoc_aes_sbox_5
+u_aes/u_core/u_sub_bytes/g_sbox_11__u_sbox   731.1723     1.0   731.1723     0.0000 0.0000 minisoc_aes_sbox_4
+u_aes/u_core/u_sub_bytes/g_sbox_12__u_sbox   731.1723     1.0   731.1723     0.0000 0.0000 minisoc_aes_sbox_3
+u_aes/u_core/u_sub_bytes/g_sbox_13__u_sbox   734.2220     1.0   734.2220     0.0000 0.0000 minisoc_aes_sbox_2
+u_aes/u_core/u_sub_bytes/g_sbox_14__u_sbox   731.9347     1.0   731.9347     0.0000 0.0000 minisoc_aes_sbox_1
+u_aes/u_core/u_sub_bytes/g_sbox_15__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_0
+u_aes/u_core/u_sub_bytes/g_sbox_1__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_14
+u_aes/u_core/u_sub_bytes/g_sbox_2__u_sbox   730.1557     1.0   730.1557     0.0000 0.0000 minisoc_aes_sbox_13
+u_aes/u_core/u_sub_bytes/g_sbox_3__u_sbox   733.9679     1.0   733.9679     0.0000 0.0000 minisoc_aes_sbox_12
+u_aes/u_core/u_sub_bytes/g_sbox_4__u_sbox   731.6806     1.0   731.6806     0.0000 0.0000 minisoc_aes_sbox_11
+u_aes/u_core/u_sub_bytes/g_sbox_5__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_10
+u_aes/u_core/u_sub_bytes/g_sbox_6__u_sbox   732.6972     1.0   732.6972     0.0000 0.0000 minisoc_aes_sbox_9
+u_aes/u_core/u_sub_bytes/g_sbox_7__u_sbox   733.2054     1.0   733.2054     0.0000 0.0000 minisoc_aes_sbox_8
+u_aes/u_core/u_sub_bytes/g_sbox_8__u_sbox   732.9513     1.0   732.9513     0.0000 0.0000 minisoc_aes_sbox_7
+u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox   729.9016     1.0   729.9016     0.0000 0.0000 minisoc_aes_sbox_6
+u_spi                              7099.2586     10.0   3654.0825   3445.1761  0.0000  minisoc_spi
+--------------------------------  ----------  -------  ----------  ----------  ------  ---------------------------
+Total                                                  52022.7689  18658.7447  0.0000
+
+1

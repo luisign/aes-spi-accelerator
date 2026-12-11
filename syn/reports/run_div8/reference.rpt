@@ -1,0 +1,41 @@
+ 
+****************************************
+Report : reference
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:54:39 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c     2.033152       1     2.033152
+DFFARX1_RVT        saed32rvt_tt1p05v25c     7.116032      47   334.453510 n
+DFFASX1_RVT        saed32rvt_tt1p05v25c     7.116032       2    14.232064 n
+HADDX1_RVT         saed32rvt_tt1p05v25c     3.303872       9    29.734849 r
+INVX0_RVT          saed32rvt_tt1p05v25c     1.270720       3     3.812160
+INVX1_RVT          saed32rvt_tt1p05v25c     1.270720       3     3.812160
+INVX2_RVT          saed32rvt_tt1p05v25c     1.524864       2     3.049728
+NBUFFX2_RVT        saed32rvt_tt1p05v25c     2.033152       2     4.066304
+NBUFFX4_RVT        saed32rvt_tt1p05v25c     2.541440       1     2.541440
+OA221X1_RVT        saed32rvt_tt1p05v25c     3.049728       1     3.049728
+XNOR2X1_RVT        saed32rvt_tt1p05v25c     4.320448       7    30.243135
+XOR2X1_RVT         saed32rvt_tt1p05v25c     4.320448       5    21.602240
+XOR3X2_RVT         saed32rvt_tt1p05v25c     7.370176       2    14.740352
+minisoc_aes_top               63114.884115       1  63114.884115  h, n
+minisoc_memory                    0.000000       1      0.000000  b
+minisoc_pll_mock                  0.000000       1      0.000000  b
+minisoc_spi                    7099.258589       1   7099.258589  h, n
+-----------------------------------------------------------------------------
+Total 17 references                                 70681.513527
+1

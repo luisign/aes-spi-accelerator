@@ -1,0 +1,3 @@
+run=run_div8 sys_clk_period_ns=4.0 lib=saed32rvt_tt1p05v25c.db
+latches_na_logica_sintetizada=0
+flip_flops=2721
