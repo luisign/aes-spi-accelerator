@@ -1,0 +1,166 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -group clk
+        -max_paths 3
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Tue Dec  8 15:45:10 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: gray_s2_q_reg_7_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_spi/rd_hold_q_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                         Incr       Path
+  ----------------------------------------------------------------
+  clock clk (rise edge)                         0.00       0.00
+  clock network delay (ideal)                   0.00       0.00
+  gray_s2_q_reg_7_/CLK (DFFARX1_RVT)            0.00       0.00 r
+  gray_s2_q_reg_7_/QN (DFFARX1_RVT)             0.07       0.07 r
+  U35/A2 (XOR2X1_RVT)                           0.22       0.29 r
+  U35/Y (XOR2X1_RVT)                            0.07       0.35 f
+  U37/A1 (XNOR3X2_RVT)                          0.22       0.57 f
+  U37/Y (XNOR3X2_RVT)                           0.10       0.68 r
+  U29/A1 (XOR2X1_RVT)                           0.26       0.94 r
+  U29/Y (XOR2X1_RVT)                            0.07       1.01 f
+  U47/A1 (XOR2X1_RVT)                           0.23       1.24 f
+  U47/Y (XOR2X1_RVT)                            0.06       1.30 r
+  u_spi/aes_blocks_done_i[0] (minisoc_spi)      0.00       1.30 r
+  u_spi/U20/A2 (AO21X1_RVT)                     0.10       1.41 r
+  u_spi/U20/Y (AO21X1_RVT)                      0.04       1.45 r
+  u_spi/U1082/A3 (OR3X1_RVT)                    0.01       1.46 r
+  u_spi/U1082/Y (OR3X1_RVT)                     0.03       1.50 r
+  u_spi/rd_hold_q_reg_3_/D (DFFARX1_RVT)        0.01       1.51 r
+  data arrival time                                        1.51
+
+  clock clk (rise edge)                         0.50       0.50
+  clock network delay (ideal)                   0.00       0.50
+  clock uncertainty                            -0.05       0.45
+  u_spi/rd_hold_q_reg_3_/CLK (DFFARX1_RVT)      0.00       0.45 r
+  library setup time                           -0.03       0.42
+  data required time                                       0.42
+  ----------------------------------------------------------------
+  data required time                                       0.42
+  data arrival time                                       -1.51
+  ----------------------------------------------------------------
+  slack (VIOLATED)                                        -1.09
+
+
+  Startpoint: gray_s2_q_reg_7_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_spi/rd_hold_q_reg_5_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                         Incr       Path
+  ----------------------------------------------------------------
+  clock clk (rise edge)                         0.00       0.00
+  clock network delay (ideal)                   0.00       0.00
+  gray_s2_q_reg_7_/CLK (DFFARX1_RVT)            0.00       0.00 r
+  gray_s2_q_reg_7_/QN (DFFARX1_RVT)             0.07       0.07 r
+  U35/A2 (XOR2X1_RVT)                           0.22       0.29 r
+  U35/Y (XOR2X1_RVT)                            0.07       0.35 f
+  U37/A1 (XNOR3X2_RVT)                          0.22       0.57 f
+  U37/Y (XNOR3X2_RVT)                           0.11       0.68 f
+  U31/A (NBUFFX2_RVT)                           0.15       0.83 f
+  U31/Y (NBUFFX2_RVT)                           0.03       0.86 f
+  U49/A1 (XNOR2X1_RVT)                          0.25       1.11 f
+  U49/Y (XNOR2X1_RVT)                           0.06       1.17 r
+  u_spi/aes_blocks_done_i[2] (minisoc_spi)      0.00       1.17 r
+  u_spi/U14/A1 (AO21X1_RVT)                     0.11       1.28 r
+  u_spi/U14/Y (AO21X1_RVT)                      0.04       1.33 r
+  u_spi/U1062/A3 (OR3X1_RVT)                    0.01       1.34 r
+  u_spi/U1062/Y (OR3X1_RVT)                     0.04       1.38 r
+  u_spi/U1063/A3 (OR3X1_RVT)                    0.01       1.39 r
+  u_spi/U1063/Y (OR3X1_RVT)                     0.03       1.43 r
+  u_spi/U1064/A3 (OR3X1_RVT)                    0.01       1.44 r
+  u_spi/U1064/Y (OR3X1_RVT)                     0.03       1.48 r
+  u_spi/rd_hold_q_reg_5_/D (DFFARX1_RVT)        0.01       1.49 r
+  data arrival time                                        1.49
+
+  clock clk (rise edge)                         0.50       0.50
+  clock network delay (ideal)                   0.00       0.50
+  clock uncertainty                            -0.05       0.45
+  u_spi/rd_hold_q_reg_5_/CLK (DFFARX1_RVT)      0.00       0.45 r
+  library setup time                           -0.03       0.42
+  data required time                                       0.42
+  ----------------------------------------------------------------
+  data required time                                       0.42
+  data arrival time                                       -1.49
+  ----------------------------------------------------------------
+  slack (VIOLATED)                                        -1.07
+
+
+  Startpoint: gray_s2_q_reg_7_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_spi/rd_hold_q_reg_6_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                         Incr       Path
+  ----------------------------------------------------------------
+  clock clk (rise edge)                         0.00       0.00
+  clock network delay (ideal)                   0.00       0.00
+  gray_s2_q_reg_7_/CLK (DFFARX1_RVT)            0.00       0.00 r
+  gray_s2_q_reg_7_/QN (DFFARX1_RVT)             0.07       0.07 r
+  U35/A2 (XOR2X1_RVT)                           0.22       0.29 r
+  U35/Y (XOR2X1_RVT)                            0.07       0.35 f
+  U37/A1 (XNOR3X2_RVT)                          0.22       0.57 f
+  U37/Y (XNOR3X2_RVT)                           0.11       0.68 f
+  U34/A (NBUFFX2_RVT)                           0.15       0.83 f
+  U34/Y (NBUFFX2_RVT)                           0.03       0.87 f
+  U48/A1 (XNOR2X1_RVT)                          0.29       1.16 f
+  U48/Y (XNOR2X1_RVT)                           0.06       1.21 r
+  u_spi/aes_blocks_done_i[3] (minisoc_spi)      0.00       1.21 r
+  u_spi/U1013/A4 (AO22X1_RVT)                   0.12       1.33 r
+  u_spi/U1013/Y (AO22X1_RVT)                    0.04       1.37 r
+  u_spi/U1014/A3 (OR3X1_RVT)                    0.01       1.39 r
+  u_spi/U1014/Y (OR3X1_RVT)                     0.04       1.42 r
+  u_spi/U1015/A3 (OR3X1_RVT)                    0.01       1.44 r
+  u_spi/U1015/Y (OR3X1_RVT)                     0.03       1.47 r
+  u_spi/rd_hold_q_reg_6_/D (DFFARX1_RVT)        0.01       1.48 r
+  data arrival time                                        1.48
+
+  clock clk (rise edge)                         0.50       0.50
+  clock network delay (ideal)                   0.00       0.50
+  clock uncertainty                            -0.05       0.45
+  u_spi/rd_hold_q_reg_6_/CLK (DFFARX1_RVT)      0.00       0.45 r
+  library setup time                           -0.03       0.42
+  data required time                                       0.42
+  ----------------------------------------------------------------
+  data required time                                       0.42
+  data arrival time                                       -1.48
+  ----------------------------------------------------------------
+  slack (VIOLATED)                                        -1.06
+
+
+1
