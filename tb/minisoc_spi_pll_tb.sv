@@ -1,6 +1,6 @@
 module minisoc_spi_pll_tb;
 
-  // Escala de tempo: 1 unidade = 50 ps, clk de 2 GHz tem periodo 10 e spi_sclk de 25 MHz tem periodo 800
+  // Escala de tempo: 1 unidade = 50 ps, clk de 2 GHz tem periodo 10 e spi_sclk de 25 MHz tem periodo 800:
   localparam int CLK_HALF = 5;
   localparam int SCLK_HALF = 400;
   localparam int TIMEOUT_CYCLES = 3000000;
@@ -21,6 +21,7 @@ module minisoc_spi_pll_tb;
   logic [2:0] cfg_mode;
   logic cfg_decrypt;
   logic aes_start;
+  logic start_tog;
   logic mem_sel_aes;
   logic pll_enable;
   logic [1:0] pll_div_sel;
@@ -29,6 +30,8 @@ module minisoc_spi_pll_tb;
 
   logic aes_busy, aes_done, aes_error;
   logic [8:0] aes_blocks_done;
+  logic [8:0] aes_blocks_gray; // o SPI recebe o contador em Gray
+  assign aes_blocks_gray = aes_blocks_done ^ (aes_blocks_done >> 1);
 
   minisoc_spi dut_spi (
     .clk (clk),
@@ -44,13 +47,14 @@ module minisoc_spi_pll_tb;
     .cfg_mode_o (cfg_mode),
     .cfg_decrypt_o (cfg_decrypt),
     .aes_start_o (aes_start),
+    .start_tog_o (start_tog),
     .mem_sel_aes_o (mem_sel_aes),
     .pll_enable_o (pll_enable),
     .pll_div_sel_o (pll_div_sel),
     .aes_busy_i (aes_busy),
     .aes_done_i (aes_done),
     .aes_error_i (aes_error),
-    .aes_blocks_done_i (aes_blocks_done),
+    .aes_blocks_gray_i (aes_blocks_gray),
     .pll_locked_i (pll_locked)
   );
 
