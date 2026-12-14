@@ -1,7 +1,8 @@
 module minisoc_aes_key_exp_tb;
 
   localparam int N_VEC = 12;
-  localparam int LAT_EXPECTED = 10;
+  localparam int LAT_EXPECTED = 11;
+  localparam int RK_LAT = 3; // ciclos entre rk_sel_i e rk_o
   localparam int TIMEOUT_CYCLES = 20000;
 
   // DUT e geracao do sinal de clock:
@@ -10,7 +11,7 @@ module minisoc_aes_key_exp_tb;
   logic [127:0] key;
   logic key_load;
   logic key_ready;
-  logic [3:0] sel;
+  logic [10:0] sel; // one-hot
   logic [127:0] rk;
 
   minisoc_aes_key_exp dut (
@@ -25,6 +26,11 @@ module minisoc_aes_key_exp_tb;
 
   initial clk = 1'b0;
   always #5 clk = ~clk;
+
+  // Selecao one-hot da chave de rodada i:
+  function automatic logic [10:0] onehot(input int i);
+    return (i >= 0 && i <= 10) ? (11'd1 << i) : 11'd0;
+  endfunction
 
   // Vetores de chaves e chaves de rodada esperadas:
   logic [127:0] vec_key [N_VEC];
@@ -121,15 +127,18 @@ module minisoc_aes_key_exp_tb;
 
   task automatic check_rks(input string tag, input int v);
     for (int i = 0; i < 11; i++) begin
-      sel = i[3:0];
-      @(negedge clk) cyc_cnt = cyc_cnt + 1;
+      sel = onehot(i);
+      cycles(RK_LAT);
       check128($sformatf("%s rk[%0d]", tag, i), rk, vec_rk[v][i]);
     end
     for (int i = 11; i < 16; i++) begin
-      sel = i[3:0];
-      @(negedge clk) cyc_cnt = cyc_cnt + 1;
+      sel = onehot(i);
+      cycles(RK_LAT);
       check128($sformatf("%s rk[%0d] (indice invalido)", tag, i), rk, '0);
     end
+    sel = '0;
+    cycles(RK_LAT);
+    check128($sformatf("%s sem selecao", tag), rk, '0);
   endtask
 
   // Watchdog para evitar de a simulacao travar:
@@ -160,8 +169,8 @@ module minisoc_aes_key_exp_tb;
     e0 = errors;
     check1("key_ready apos reset", key_ready, 1'b0);
     for (int i = 0; i < 16; i++) begin
-      sel = i[3:0];
-      @(negedge clk) cyc_cnt = cyc_cnt + 1;
+      sel = onehot(i);
+      cycles(RK_LAT);
       check128($sformatf("rk_o sem chave, indice %0d", i), rk, '0);
     end
     $display("[INFO] (1) Estado apos o reset: %0d erro(s)", errors - e0);
@@ -207,8 +216,8 @@ module minisoc_aes_key_exp_tb;
     check1("novo load: key_ready antes", key_ready, 1'b1);
     do_load(vec_key[9]);
     check1("novo load: key_ready cai", key_ready, 1'b0);
-    sel = 4'd0;
-    @(negedge clk) cyc_cnt = cyc_cnt + 1;
+    sel = onehot(0);
+    cycles(RK_LAT);
     check128("novo load: rk_o volta a 0 durante a expansao", rk, '0);
     wait_ready(n);
     check_rks("novo load", 9);
@@ -221,8 +230,8 @@ module minisoc_aes_key_exp_tb;
     rst_n = 1'b0;
     cycles(2);
     check1("reset: key_ready em 0", key_ready, 1'b0);
-    sel = 4'd0;
-    @(negedge clk) cyc_cnt = cyc_cnt + 1;
+    sel = onehot(0);
+    cycles(RK_LAT);
     check128("reset: rk_o em 0", rk, '0);
     rst_n = 1'b1;
     cycles(15);
