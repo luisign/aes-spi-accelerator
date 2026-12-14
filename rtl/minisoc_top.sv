@@ -30,8 +30,10 @@ module minisoc_top #(
   logic mem_sel_aes, pll_enable;
   logic [1:0] pll_div_sel;
 
+  logic start_tog_q; // toggle de START (dominio clk), gerado no SPI
   logic aes_busy, aes_done, aes_error;
   logic [8:0] aes_blocks_done;
+  logic [8:0] gray_sys_q; // contador de blocos em Gray (dominio sys_clk)
   logic [9:0] aes_addr;
   logic [31:0] aes_wdata, aes_rdata;
   logic aes_we;
@@ -65,7 +67,6 @@ module minisoc_top #(
 
   // SPI (clk/spi_sclk):
   logic aes_busy_clk, aes_done_clk, aes_error_clk;
-  logic [8:0] blocks_done_clk;
 
   minisoc_spi u_spi (
     .clk (clk),
@@ -81,13 +82,14 @@ module minisoc_top #(
     .cfg_mode_o (cfg_mode),
     .cfg_decrypt_o (cfg_decrypt),
     .aes_start_o (spi_start),
+    .start_tog_o (start_tog_q),
     .mem_sel_aes_o (mem_sel_aes),
     .pll_enable_o (pll_enable),
     .pll_div_sel_o (pll_div_sel),
     .aes_busy_i (aes_busy_clk),
     .aes_done_i (aes_done_clk),
     .aes_error_i (aes_error_clk),
-    .aes_blocks_done_i (blocks_done_clk),
+    .aes_blocks_gray_i (gray_sys_q),
     .pll_locked_i (pll_locked)
   );
 
@@ -102,15 +104,8 @@ module minisoc_top #(
   );
 
   // START: clk cruza para sys_clk (toggle):
-  logic start_tog_q; // dominio clk
   logic start_s1_q, start_s2_q, start_s3_q; // dominio sys_clk
   logic start_sys;
-
-  always_ff @(posedge clk or negedge rst_clk_n) begin
-    if (!rst_clk_n) start_tog_q <= 1'b0;
-    else if (!pll_locked) start_tog_q <= 1'b0; // sem PLL, o lado sys_clk esta em reset
-    else if (spi_start) start_tog_q <= ~start_tog_q;
-  end
 
   always_ff @(posedge sys_clk or negedge rst_sys_n) begin
     if (!rst_sys_n) begin
@@ -123,7 +118,15 @@ module minisoc_top #(
       start_s3_q <= start_s2_q;
     end
   end
-  assign start_sys = start_s2_q ^ start_s3_q;
+  // Pulso de start registrado (o XOR sai do caminho que comanda a captura da configuracao):
+  logic start_pulse_q;
+
+  always_ff @(posedge sys_clk or negedge rst_sys_n) begin
+    if (!rst_sys_n) start_pulse_q <= 1'b0;
+    else start_pulse_q <= start_s2_q ^ start_s3_q;
+  end
+
+  assign start_sys = start_pulse_q;
 
   // AES (sys_clk):
   minisoc_aes_top u_aes (
@@ -172,15 +175,6 @@ module minisoc_top #(
     return b ^ (b >> 1);
   endfunction
 
-  function automatic logic [8:0] gray2bin(input logic [8:0] g);
-    logic [8:0] b;
-    b[8] = g[8];
-    for (int i = 7; i >= 0; i--) b[i] = b[i+1] ^ g[i];
-    return b;
-  endfunction
-
-  logic [8:0] gray_sys_q; // dominio sys_clk
-  logic [8:0] gray_s1_q, gray_s2_q; // dominio clk
   logic [2:0] stat_s1_q, stat_s2_q; // error, done, busy e dominio clk
 
   always_ff @(posedge sys_clk or negedge rst_sys_n) begin
@@ -190,19 +184,14 @@ module minisoc_top #(
 
   always_ff @(posedge clk or negedge rst_clk_n) begin
     if (!rst_clk_n) begin
-      gray_s1_q <= '0;
-      gray_s2_q <= '0;
       stat_s1_q <= '0;
       stat_s2_q <= '0;
     end else begin
-      gray_s1_q <= gray_sys_q;
-      gray_s2_q <= gray_s1_q;
       stat_s1_q <= {aes_error, aes_done, aes_busy};
       stat_s2_q <= stat_s1_q;
     end
   end
 
-  assign blocks_done_clk = gray2bin(gray_s2_q);
   assign aes_busy_clk = stat_s2_q[0];
   assign aes_done_clk = stat_s2_q[1];
   assign aes_error_clk = stat_s2_q[2];
