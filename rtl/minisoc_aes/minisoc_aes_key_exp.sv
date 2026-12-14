@@ -6,43 +6,54 @@ module minisoc_aes_key_exp (
   input logic key_load_i,
   output logic key_ready_o,
 
-  input logic [3:0] rk_sel_i,
+  // Leitura de uma chave de rodada: rk_sel_i e one-hot (rk_sel_i[k] = 1 escolhe a chave k), e rk_o mostra a chave escolhida 3 ciclos depois (RK_LAT = 3). Sem chaves prontas ou sem selecao: rk_o = 0:
+  input logic [10:0] rk_sel_i,
   output logic [127:0] rk_o
 );
 
+  // Copias dos sinais de controle com muitas cargas (cada copia comanda 32 bits):
+  localparam int REP = 4;
+  localparam int W = 128 / REP;
+
   // Estado:
   logic [127:0] rk_q [11];
-  logic [3:0] cnt_q;
-  logic expanding_q;
-  logic ready_q;
+  logic [127:0] key_cap_q; // key_i do ciclo anterior (captura exata no ciclo do load)
+  logic [127:0] w_q; // ultima chave de rodada gerada (entrada do proximo passo)
+  logic [REP-1:0] ld_q; // 1 ciclo depois do key_load_i
+  logic [REP-1:0] wr_q [1:10]; // one-hot: escreve rk_q[k] neste ciclo
+  logic [REP-1:0] ready_q;
 
-  // Constante de rodada, rodadas 1 a 10:
-  function automatic logic [7:0] rcon(input logic [3:0] idx);
-    case (idx)
-      4'd1: return 8'h01;
-      4'd2: return 8'h02;
-      4'd3: return 8'h04;
-      4'd4: return 8'h08;
-      4'd5: return 8'h10;
-      4'd6: return 8'h20;
-      4'd7: return 8'h40;
-      4'd8: return 8'h80;
-      4'd9: return 8'h1b;
-      4'd10: return 8'h36;
-      default: return 8'h00;
-    endcase
-  endfunction
+  // Constante de rodada pelo passo (one-hot wr_q):
+  logic [7:0] rcon_w;
 
-  // Calculo combinacional da proxima chave de rodada:
-  logic [127:0] prev_key;
+  always_comb begin
+    rcon_w = 8'h00;
+    rcon_w |= wr_q[1][0] ? 8'h01 : 8'h00;
+    rcon_w |= wr_q[2][0] ? 8'h02 : 8'h00;
+    rcon_w |= wr_q[3][0] ? 8'h04 : 8'h00;
+    rcon_w |= wr_q[4][0] ? 8'h08 : 8'h00;
+    rcon_w |= wr_q[5][0] ? 8'h10 : 8'h00;
+    rcon_w |= wr_q[6][0] ? 8'h20 : 8'h00;
+    rcon_w |= wr_q[7][0] ? 8'h40 : 8'h00;
+    rcon_w |= wr_q[8][0] ? 8'h80 : 8'h00;
+    rcon_w |= wr_q[9][0] ? 8'h1b : 8'h00;
+    rcon_w |= wr_q[10][0] ? 8'h36 : 8'h00;
+  end
+
+  // Calculo combinacional da proxima chave de rodada (a partir de w_q):
   logic [31:0] rot_word;
   logic [31:0] sub_word;
+  logic [31:0] t_word;
+  logic [31:0] p0, p1, p2, p3;
   logic [31:0] n0, n1, n2, n3;
   logic [127:0] next_key;
 
-  assign prev_key = (cnt_q >= 4'd1 && cnt_q <= 4'd10) ? rk_q[cnt_q - 4'd1] : '0;
+  assign p0 = w_q[127:96];
+  assign p1 = w_q[95:64];
+  assign p2 = w_q[63:32];
+  assign p3 = w_q[31:0];
 
-  assign rot_word = {prev_key[23:0], prev_key[31:24]};
+  assign rot_word = {p3[23:0], p3[31:24]};
 
   genvar b;
   generate
@@ -54,45 +65,89 @@ module minisoc_aes_key_exp (
     end
   endgenerate
 
-  assign n0 = prev_key[127:96] ^ sub_word ^ {rcon(cnt_q), 24'h000000};
-  assign n1 = prev_key[95:64] ^ n0;
-  assign n2 = prev_key[63:32] ^ n1;
-  assign n3 = prev_key[31:0] ^ n2;
+  assign t_word = {sub_word[31:24] ^ rcon_w, sub_word[23:0]};
+
+  // XORs em arvore (as somas parciais de w_q ficam prontas enquanto a S-box calcula):
+  assign n0 = p0 ^ t_word;
+  assign n1 = (p0 ^ p1) ^ t_word;
+  assign n2 = (p0 ^ p1 ^ p2) ^ t_word;
+  assign n3 = (p0 ^ p1 ^ p2 ^ p3) ^ t_word;
 
   assign next_key = {n0, n1, n2, n3};
 
-  // Controle: contador, expansao em andamento e chaves prontas:
+  // Controle:
+  // load (ciclo L) -> ld_q (L+1) copia a chave para rk_q[0] e w_q
+  // wr_q[1] (L+2) ... wr_q[10] (L+11) escrevem rk_q[1] ... rk_q[10]
+  // ready_q sobe no fim de L+11
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      cnt_q <= 4'd0;
-      expanding_q <= 1'b0;
-      ready_q <= 1'b0;
-    end else if (key_load_i) begin
-      // Nova chave: reinicia a expansao:
-      cnt_q <= 4'd1;
-      expanding_q <= 1'b1;
-      ready_q <= 1'b0;
-    end else if (expanding_q) begin
-      if (cnt_q == 4'd10) begin
-        expanding_q <= 1'b0;
-        ready_q <= 1'b1;
-      end else begin
-        cnt_q <= cnt_q + 4'd1;
+      ld_q <= '0;
+      ready_q <= '0;
+      for (int k = 1; k <= 10; k++) wr_q[k] <= '0;
+    end else begin
+      ld_q <= {REP{key_load_i}};
+
+      wr_q[1] <= key_load_i ? '0 : {REP{ld_q[0]}};
+      for (int k = 2; k <= 10; k++) wr_q[k] <= key_load_i ? '0 : {REP{wr_q[k-1][0]}};
+
+      if (key_load_i) ready_q <= '0;
+      else if (wr_q[10][0]) ready_q <= '1;
+    end
+  end
+
+  // Armazenamento (sem reset e so e lido depois de ready_q = 1):
+  always_ff @(posedge clk) begin
+    key_cap_q <= key_i;
+
+    for (int r = 0; r < REP; r++) begin
+      if (ld_q[r]) w_q[W*r +: W] <= key_cap_q[W*r +: W];
+      else w_q[W*r +: W] <= next_key[W*r +: W];
+
+      if (ld_q[r]) rk_q[0][W*r +: W] <= key_cap_q[W*r +: W];
+      for (int k = 1; k <= 10; k++) begin
+        if (wr_q[k][r]) rk_q[k][W*r +: W] <= next_key[W*r +: W];
       end
     end
   end
 
-  // Armazenamento das chaves de rodada:
-  always_ff @(posedge clk) begin
-    if (key_load_i) begin
-      rk_q[0] <= key_i;
-    end else if (expanding_q) begin
-      rk_q[cnt_q] <= next_key;
+  // Leitura em 3 estagios: (1) registra a selecao (copias), (2) OU parcial, (3) OU final com ready:
+  logic [REP-1:0][10:0] selr_q;
+  logic [127:0] part0_d, part1_d;
+  logic [127:0] part0_q, part1_q;
+  logic [127:0] rk_o_q;
+
+  always_comb begin
+    part0_d = '0;
+    part1_d = '0;
+    for (int r = 0; r < REP; r++) begin
+      for (int k = 0; k <= 5; k++) begin
+        part0_d[W*r +: W] |= rk_q[k][W*r +: W] & {W{selr_q[r][k]}};
+      end
+      for (int k = 6; k <= 10; k++) begin
+        part1_d[W*r +: W] |= rk_q[k][W*r +: W] & {W{selr_q[r][k]}};
+      end
     end
   end
 
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      selr_q <= '0;
+      rk_o_q <= '0;
+    end else begin
+      selr_q <= {REP{rk_sel_i}};
+      for (int r = 0; r < REP; r++) begin
+        rk_o_q[W*r +: W] <= ready_q[r] ? (part0_q[W*r +: W] | part1_q[W*r +: W]) : '0;
+      end
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    part0_q <= part0_d;
+    part1_q <= part1_d;
+  end
+
   // Saidas:
-  assign key_ready_o = ready_q;
-  assign rk_o = (ready_q && rk_sel_i <= 4'd10) ? rk_q[rk_sel_i] : '0;
+  assign key_ready_o = ready_q[0];
+  assign rk_o = rk_o_q;
 
 endmodule
