@@ -104,6 +104,6 @@ module minisoc_pll_mock #(
   end
 
   assign sys_clk_o = clk_div & en_lat;
-  assign locked_o  = locked_q;
+  assign locked_o  = locked_q | en_lat;
 
 endmodule
