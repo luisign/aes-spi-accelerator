@@ -18,6 +18,7 @@ module minisoc_spi #(
   output logic [2:0] cfg_mode_o,
   output logic cfg_decrypt_o,
   output logic aes_start_o, // pulso de 1 ciclo de clk
+  output logic start_tog_o, // toggle de START (clk -> sys_clk): inverte a cada START, volta a 0 sem PLL_LOCKED
 
   // Controle do sistema (dominio do clk):
   output logic mem_sel_aes_o,
@@ -28,7 +29,7 @@ module minisoc_spi #(
   input logic aes_busy_i,
   input logic aes_done_i,
   input logic aes_error_i,
-  input logic [8:0] aes_blocks_done_i,
+  input logic [8:0] aes_blocks_gray_i, // contador de blocos em codigo Gray (dominio sys_clk)
   input logic pll_locked_i
 );
 
@@ -107,9 +108,11 @@ module minisoc_spi #(
     end
   end
 
-  // Dominio do clk: sincronizacao do toggle e banco de registradores:
+  // Dominio do clk: sincronizacao do toggle e banco de registradores.
+  // A 2 GHz so cabem 1 a 2 portas por estagio, entao o frame e processado em estagios (pipeline):
+  // S1: copia do frame | S2: pre-decodificacao | S3: selecao one-hot | S4: escrita/leitura parcial | S5: rd_hold_q
+  // O frame_hold_q fica estavel por pelo menos 40 bordas de spi_sclk, entao os dados podem ser copiados sem enable.
   logic tog_s1_q, tog_s2_q, tog_s3_q;
-  logic frame_valid; // 1 ciclo de clock por frame completo
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -123,18 +126,29 @@ module minisoc_spi #(
     end
   end
 
-  assign frame_valid = tog_s2_q ^ tog_s3_q;
+  // Contador de blocos: vem em Gray do dominio sys_clk. Sincronizacao com 2 registradores e conversao Gray -> binario em 4 estagios
+  // (XOR-prefixo: bin[i] = XOR de gray[8:i], com 1 XOR por estagio, pois a 2 GHz so cabem 1 a 2 portas por ciclo):
+  logic [8:0] gray_s1_q, gray_s2_q;
+  logic [8:0] blk_p1_q, blk_p2_q, blk_p3_q;
+  logic [8:0] blocks_done_q;
 
-  // Campos do frame:
-  logic f_rwb;
-  logic [5:0] f_addr;
-  logic f_rsv;
-  logic [31:0] f_data;
-
-  assign f_rwb = frame_hold_q[39];
-  assign f_addr = frame_hold_q[38:33];
-  assign f_rsv = frame_hold_q[32];
-  assign f_data = frame_hold_q[31:0];
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      gray_s1_q <= 9'd0;
+      gray_s2_q <= 9'd0;
+      blk_p1_q <= 9'd0;
+      blk_p2_q <= 9'd0;
+      blk_p3_q <= 9'd0;
+      blocks_done_q <= 9'd0;
+    end else begin
+      gray_s1_q <= aes_blocks_gray_i;
+      gray_s2_q <= gray_s1_q;
+      blk_p1_q <= gray_s2_q ^ (gray_s2_q >> 1); // cobre 2 bits
+      blk_p2_q <= blk_p1_q ^ (blk_p1_q >> 2); // cobre 4 bits
+      blk_p3_q <= blk_p2_q ^ (blk_p2_q >> 4); // cobre 8 bits
+      blocks_done_q <= blk_p3_q ^ (blk_p3_q >> 8); // cobre 9 bits
+    end
+  end
 
   // Registradores:
   logic [127:0] key_q;
@@ -149,28 +163,86 @@ module minisoc_spi #(
   logic [1:0] pll_div_sel_q;
   logic aes_start_q;
 
-  // Leitura de um registrador:
-  function automatic logic [31:0] reg_read(input logic [5:0] a);
-    case (a)
-      ADDR_KEY0: return key_q[127:96];
-      ADDR_KEY1: return key_q[95:64];
-      ADDR_KEY2: return key_q[63:32];
-      ADDR_KEY3: return key_q[31:0];
-      ADDR_IV0: return iv_q[127:96];
-      ADDR_IV1: return iv_q[95:64];
-      ADDR_IV2: return iv_q[63:32];
-      ADDR_IV3: return iv_q[31:0];
-      ADDR_COUNTER_HI: return counter_hi_q;
-      ADDR_COUNTER_LO: return counter_lo_q;
-      ADDR_NUM_BLOCKS: return num_blocks_q;
-      ADDR_AES_CTRL: return {27'd0, mode_q, decrypt_q, 1'b0}; // START le 0
-      ADDR_AES_STATUS: return {20'd0, aes_blocks_done_i, aes_error_i, aes_done_i, aes_busy_i};
-      ADDR_VERSION: return VERSION_VALUE;
-      ADDR_SYS_CTRL: return {28'd0, pll_div_sel_q, pll_enable_q, mem_sel_q};
-      ADDR_SYS_STATUS: return {31'd0, pll_locked_i};
-      default: return 32'd0; // nao mapeado
-    endcase
-  endfunction
+  // S1: frame_valid (1 ciclo de clock por frame completo) e copia do frame:
+  logic frame_valid_q;
+  logic [39:0] fr_q;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      frame_valid_q <= 1'b0;
+      fr_q <= 40'd0;
+    end else begin
+      frame_valid_q <= tog_s2_q ^ tog_s3_q;
+      fr_q <= frame_hold_q;
+    end
+  end
+
+  // Campos do frame (em fr_q): RWb = [39], ADDR = [38:33], RSV = [32], DATA = [31:0]
+  // S2: escrita/leitura validas, enderecos pre-decodificados (ADDR[5:3] e ADDR[2:0]) e dado:
+  logic we_q, re_q;
+  logic [7:0] hi_q, lo_q;
+  logic [31:0] wdata_q;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      we_q <= 1'b0;
+      re_q <= 1'b0;
+      hi_q <= 8'd0;
+      lo_q <= 8'd0;
+      wdata_q <= 32'd0;
+    end else begin
+      we_q <= frame_valid_q && !fr_q[39] && !fr_q[32];
+      re_q <= frame_valid_q && fr_q[39] && !fr_q[32];
+      for (int i = 0; i < 8; i++) begin
+        hi_q[i] <= (fr_q[38:36] == 3'(i));
+        lo_q[i] <= (fr_q[35:33] == 3'(i));
+      end
+      wdata_q <= fr_q[31:0];
+    end
+  end
+
+  // S3: selecao one-hot dos 16 enderecos mapeados (0x00 a 0x0F). Os demais enderecos nao selecionam nada.
+  // Leitura: rd_fire_q vale para qualquer endereco que nao seja NOP (0x3F); em endereco nao mapeado le 0.
+  logic [15:0] wsel_q, rsel_q;
+  logic rd_fire_q;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      wsel_q <= 16'd0;
+      rsel_q <= 16'd0;
+      rd_fire_q <= 1'b0;
+    end else begin
+      for (int k = 0; k < 16; k++) begin
+        wsel_q[k] <= we_q && hi_q[k/8] && lo_q[k%8];
+        rsel_q[k] <= re_q && hi_q[k/8] && lo_q[k%8];
+      end
+      rd_fire_q <= re_q && !(hi_q[7] && lo_q[7]);
+    end
+  end
+
+  // Fontes de leitura:
+  logic [31:0] rd_src [16];
+
+  assign rd_src[ADDR_KEY0[3:0]] = key_q[127:96];
+  assign rd_src[ADDR_KEY1[3:0]] = key_q[95:64];
+  assign rd_src[ADDR_KEY2[3:0]] = key_q[63:32];
+  assign rd_src[ADDR_KEY3[3:0]] = key_q[31:0];
+  assign rd_src[ADDR_IV0[3:0]] = iv_q[127:96];
+  assign rd_src[ADDR_IV1[3:0]] = iv_q[95:64];
+  assign rd_src[ADDR_IV2[3:0]] = iv_q[63:32];
+  assign rd_src[ADDR_IV3[3:0]] = iv_q[31:0];
+  assign rd_src[ADDR_COUNTER_HI[3:0]] = counter_hi_q;
+  assign rd_src[ADDR_COUNTER_LO[3:0]] = counter_lo_q;
+  assign rd_src[ADDR_NUM_BLOCKS[3:0]] = num_blocks_q;
+  assign rd_src[ADDR_AES_CTRL[3:0]] = {27'd0, mode_q, decrypt_q, 1'b0}; // START le 0
+  assign rd_src[ADDR_AES_STATUS[3:0]] = {20'd0, blocks_done_q, aes_error_i, aes_done_i, aes_busy_i};
+  assign rd_src[ADDR_VERSION[3:0]] = VERSION_VALUE;
+  assign rd_src[ADDR_SYS_CTRL[3:0]] = {28'd0, pll_div_sel_q, pll_enable_q, mem_sel_q};
+  assign rd_src[ADDR_SYS_STATUS[3:0]] = {31'd0, pll_locked_i};
+
+  // S4: escrita nos registradores e leitura parcial (4 grupos de 4 enderecos, com AND-OR):
+  logic [31:0] rd_p_q [4];
+  logic rd_fire2_q;
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -185,43 +257,55 @@ module minisoc_spi #(
       pll_enable_q <= 1'b0;
       pll_div_sel_q <= 2'd0;
       aes_start_q <= 1'b0;
-      rd_hold_q <= 32'd0;
+      for (int g = 0; g < 4; g++) rd_p_q[g] <= 32'd0;
+      rd_fire2_q <= 1'b0;
     end else begin
       aes_start_q <= 1'b0; // START e um pulso de 1 ciclo
 
-      if (frame_valid && !f_rsv && f_addr != ADDR_NOP) begin
-        if (f_rwb) begin
-          // Pedido de leitura: guarda o instantaneo para a transacao seguinte:
-          rd_hold_q <= reg_read(f_addr);
-        end else begin
-          // Escrita (registradores somente leitura e enderecos nao mapeados sao ignorados):
-          case (f_addr)
-            ADDR_KEY0: key_q[127:96] <= f_data;
-            ADDR_KEY1: key_q[95:64] <= f_data;
-            ADDR_KEY2: key_q[63:32] <= f_data;
-            ADDR_KEY3: key_q[31:0] <= f_data;
-            ADDR_IV0: iv_q[127:96] <= f_data;
-            ADDR_IV1: iv_q[95:64] <= f_data;
-            ADDR_IV2: iv_q[63:32] <= f_data;
-            ADDR_IV3: iv_q[31:0] <= f_data;
-            ADDR_COUNTER_HI: counter_hi_q <= f_data;
-            ADDR_COUNTER_LO: counter_lo_q <= f_data;
-            ADDR_NUM_BLOCKS: num_blocks_q <= f_data;
-            ADDR_AES_CTRL: begin
-              mode_q <= f_data[4:2];
-              decrypt_q <= f_data[1];
-              aes_start_q <= f_data[0] && pll_locked_i; // write-one-pulse
-            end
-            ADDR_SYS_CTRL: begin
-              mem_sel_q <= f_data[0];
-              pll_enable_q <= f_data[1];
-              pll_div_sel_q <= f_data[3:2];
-            end
-            default: begin end
-          endcase
-        end
+      // Escrita (registradores somente leitura e enderecos nao mapeados sao ignorados):
+      if (wsel_q[ADDR_KEY0[3:0]]) key_q[127:96] <= wdata_q;
+      if (wsel_q[ADDR_KEY1[3:0]]) key_q[95:64] <= wdata_q;
+      if (wsel_q[ADDR_KEY2[3:0]]) key_q[63:32] <= wdata_q;
+      if (wsel_q[ADDR_KEY3[3:0]]) key_q[31:0] <= wdata_q;
+      if (wsel_q[ADDR_IV0[3:0]]) iv_q[127:96] <= wdata_q;
+      if (wsel_q[ADDR_IV1[3:0]]) iv_q[95:64] <= wdata_q;
+      if (wsel_q[ADDR_IV2[3:0]]) iv_q[63:32] <= wdata_q;
+      if (wsel_q[ADDR_IV3[3:0]]) iv_q[31:0] <= wdata_q;
+      if (wsel_q[ADDR_COUNTER_HI[3:0]]) counter_hi_q <= wdata_q;
+      if (wsel_q[ADDR_COUNTER_LO[3:0]]) counter_lo_q <= wdata_q;
+      if (wsel_q[ADDR_NUM_BLOCKS[3:0]]) num_blocks_q <= wdata_q;
+      if (wsel_q[ADDR_AES_CTRL[3:0]]) begin
+        mode_q <= wdata_q[4:2];
+        decrypt_q <= wdata_q[1];
+        aes_start_q <= wdata_q[0] && pll_locked_i; // write-one-pulse
       end
+      if (wsel_q[ADDR_SYS_CTRL[3:0]]) begin
+        mem_sel_q <= wdata_q[0];
+        pll_enable_q <= wdata_q[1];
+        pll_div_sel_q <= wdata_q[3:2];
+      end
+
+      // Leitura parcial (cada grupo soma 4 fontes selecionadas por rsel_q):
+      for (int g = 0; g < 4; g++) begin
+        rd_p_q[g] <= ({32{rsel_q[4*g]}} & rd_src[4*g]) | ({32{rsel_q[4*g+1]}} & rd_src[4*g+1]) | ({32{rsel_q[4*g+2]}} & rd_src[4*g+2]) | ({32{rsel_q[4*g+3]}} & rd_src[4*g+3]);
+      end
+      rd_fire2_q <= rd_fire_q;
     end
+  end
+
+  // S5: pedido de leitura guarda o instantaneo para a transacao seguinte:
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) rd_hold_q <= 32'd0;
+    else if (rd_fire2_q) rd_hold_q <= rd_p_q[0] | rd_p_q[1] | rd_p_q[2] | rd_p_q[3];
+  end
+
+  // Toggle de START para o dominio sys_clk (fica aqui no SPI para ter fios curtos):
+  logic start_tog_q;
+
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) start_tog_q <= 1'b0;
+    else if (!pll_locked_i) start_tog_q <= 1'b0; // sem PLL, o lado sys_clk esta em reset
+    else if (aes_start_q) start_tog_q <= ~start_tog_q;
   end
 
   // Saidas:
@@ -232,6 +316,7 @@ module minisoc_spi #(
   assign cfg_mode_o = mode_q;
   assign cfg_decrypt_o = decrypt_q;
   assign aes_start_o = aes_start_q;
+  assign start_tog_o = start_tog_q;
   assign mem_sel_aes_o = mem_sel_q;
   assign pll_enable_o = pll_enable_q;
   assign pll_div_sel_o = pll_div_sel_q;
