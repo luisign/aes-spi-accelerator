@@ -1,0 +1,69 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 1
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:09:10 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/u_core/x_q_reg_6_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/u_core/state_q_reg_13_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_dp     140000                saed32rvt_tt1p05v25c
+  minisoc_aes_inv_mix_columns 8000         saed32rvt_tt1p05v25c
+
+  Point                                                                         Incr       Path
+  ------------------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                                     0.00       0.00
+  clock network delay (ideal)                                                   0.00       0.00
+  u_aes/u_core/x_q_reg_6_/CLK (DFFX2_RVT)                                       0.00 #     0.00 r
+  u_aes/u_core/x_q_reg_6_/Q (DFFX2_RVT)                                         0.10       0.10 f
+  u_aes/u_core/u_inv_mix_columns/state_i[6] (minisoc_aes_inv_mix_columns)       0.00       0.10 f
+  u_aes/u_core/u_inv_mix_columns/U128/A1 (XNOR2X1_RVT)                          0.39       0.49 f
+  u_aes/u_core/u_inv_mix_columns/U128/Y (XNOR2X1_RVT)                           0.09       0.57 r
+  u_aes/u_core/u_inv_mix_columns/U235/A1 (XNOR2X2_RVT)                          0.05       0.63 r
+  u_aes/u_core/u_inv_mix_columns/U235/Y (XNOR2X2_RVT)                           0.07       0.69 r
+  u_aes/u_core/u_inv_mix_columns/U288/A1 (XNOR2X2_RVT)                          0.05       0.74 r
+  u_aes/u_core/u_inv_mix_columns/U288/Y (XNOR2X2_RVT)                           0.06       0.80 r
+  u_aes/u_core/u_inv_mix_columns/U467/A1 (XNOR2X2_RVT)                          0.05       0.85 r
+  u_aes/u_core/u_inv_mix_columns/U467/Y (XNOR2X2_RVT)                           0.06       0.91 r
+  u_aes/u_core/u_inv_mix_columns/U468/A2 (XOR3X2_RVT)                           0.04       0.95 r
+  u_aes/u_core/u_inv_mix_columns/U468/Y (XOR3X2_RVT)                            0.09       1.04 r
+  u_aes/u_core/u_inv_mix_columns/state_o[13] (minisoc_aes_inv_mix_columns)      0.00       1.04 r
+  u_aes/u_core/U626/A3 (AO22X1_RVT)                                             0.11       1.15 r
+  u_aes/u_core/U626/Y (AO22X1_RVT)                                              0.04       1.19 r
+  u_aes/u_core/U627/A2 (OR2X1_RVT)                                              0.14       1.33 r
+  u_aes/u_core/U627/Y (OR2X1_RVT)                                               0.03       1.36 r
+  u_aes/u_core/state_q_reg_13_/D (DFFARX2_RVT)                                  0.11       1.47 r
+  data arrival time                                                                        1.47
+
+  clock sys_clk (rise edge)                                                     0.50       0.50
+  clock network delay (ideal)                                                   0.00       0.50
+  clock uncertainty                                                            -0.05       0.45
+  u_aes/u_core/state_q_reg_13_/CLK (DFFARX2_RVT)                                0.00       0.45 r
+  library setup time                                                           -0.03       0.42
+  data required time                                                                       0.42
+  ------------------------------------------------------------------------------------------------
+  data required time                                                                       0.42
+  data arrival time                                                                       -1.47
+  ------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                        -1.05
+
+
+1

@@ -1,0 +1,87 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 1
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:09:10 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/u_core/u_key_exp/w_q_reg_3_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/u_core/u_key_exp/rk_q_reg_10__10_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_key_exp 35000                saed32rvt_tt1p05v25c
+  minisoc_aes_sbox_18 8000                 saed32rvt_tt1p05v25c
+
+  Point                                                                            Incr       Path
+  ---------------------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                                        0.00       0.00
+  clock network delay (ideal)                                                      0.00       0.00
+  u_aes/u_core/u_key_exp/w_q_reg_3_/CLK (DFFX1_RVT)                                0.00 #     0.00 r
+  u_aes/u_core/u_key_exp/w_q_reg_3_/Q (DFFX1_RVT)                                  0.10       0.10 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/data_i[3] (minisoc_aes_sbox_18)      0.00       0.10 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U22/A (INVX2_RVT)                    0.05       0.15 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U22/Y (INVX2_RVT)                    0.02       0.18 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U24/A1 (OR2X2_RVT)                   0.02       0.20 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U24/Y (OR2X2_RVT)                    0.04       0.24 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U25/A2 (OR2X2_RVT)                   0.02       0.26 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U25/Y (OR2X2_RVT)                    0.04       0.31 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U32/A2 (NOR2X2_RVT)                  0.03       0.33 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U32/Y (NOR2X2_RVT)                   0.05       0.38 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U248/A2 (OR3X1_RVT)                  0.02       0.40 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U248/Y (OR3X1_RVT)                   0.04       0.44 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U249/A3 (OR3X1_RVT)                  0.01       0.46 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U249/Y (OR3X1_RVT)                   0.03       0.49 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U250/A3 (OR3X1_RVT)                  0.01       0.51 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U250/Y (OR3X1_RVT)                   0.04       0.55 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U251/A3 (OR3X1_RVT)                  0.02       0.56 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U251/Y (OR3X1_RVT)                   0.04       0.60 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U418/A4 (NOR4X1_RVT)                 0.02       0.62 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U418/Y (NOR4X1_RVT)                  0.05       0.67 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U419/A2 (NOR2X0_RVT)                 0.02       0.69 f
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U419/Y (NOR2X0_RVT)                  0.04       0.73 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U420/A2 (OR2X1_RVT)                  0.02       0.74 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U420/Y (OR2X1_RVT)                   0.03       0.77 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U421/A3 (OR3X1_RVT)                  0.01       0.78 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/U421/Y (OR3X1_RVT)                   0.04       0.82 r
+  u_aes/u_core/u_key_exp/g_sub_word_1__u_sbox/data_o[2] (minisoc_aes_sbox_18)      0.00       0.82 r
+  u_aes/u_core/u_key_exp/U421/A1 (XNOR2X2_RVT)                                     0.03       0.86 r
+  u_aes/u_core/u_key_exp/U421/Y (XNOR2X2_RVT)                                      0.06       0.92 r
+  u_aes/u_core/u_key_exp/U696/A1 (XOR3X2_RVT)                                      0.03       0.95 r
+  u_aes/u_core/u_key_exp/U696/Y (XOR3X2_RVT)                                       0.10       1.04 f
+  u_aes/u_core/u_key_exp/U810/A1 (XNOR2X2_RVT)                                     0.04       1.08 f
+  u_aes/u_core/u_key_exp/U810/Y (XNOR2X2_RVT)                                      0.07       1.15 r
+  u_aes/u_core/u_key_exp/U820/A2 (MUX21X2_RVT)                                     0.03       1.18 r
+  u_aes/u_core/u_key_exp/U820/Y (MUX21X2_RVT)                                      0.05       1.23 r
+  u_aes/u_core/u_key_exp/rk_q_reg_10__10_/D (DFFX1_RVT)                            0.01       1.24 r
+  data arrival time                                                                           1.24
+
+  clock sys_clk (rise edge)                                                        0.50       0.50
+  clock network delay (ideal)                                                      0.00       0.50
+  clock uncertainty                                                               -0.05       0.45
+  u_aes/u_core/u_key_exp/rk_q_reg_10__10_/CLK (DFFX1_RVT)                          0.00       0.45 r
+  library setup time                                                              -0.03       0.42
+  data required time                                                                          0.42
+  ---------------------------------------------------------------------------------------------------
+  data required time                                                                          0.42
+  data arrival time                                                                          -1.24
+  ---------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                           -0.82
+
+
+1

@@ -1,0 +1,51 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 1
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:09:10 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/blk_out_q_reg_101_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_mem/aes_wdata_i[5]
+            (internal path endpoint clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                                           Incr       Path
+  ------------------------------------------------------------------
+  clock sys_clk (rise edge)                       0.00       0.00
+  clock network delay (ideal)                     0.00       0.00
+  u_aes/blk_out_q_reg_101_/CLK (DFFASX1_RVT)      0.00 #     0.00 r
+  u_aes/blk_out_q_reg_101_/Q (DFFASX1_RVT)        0.09       0.09 f
+  u_aes/mem_wdata_o[5] (minisoc_aes_top)          0.00       0.09 f
+  u_mem/aes_wdata_i[5] (minisoc_memory)           0.00       0.09 f
+  data arrival time                                          0.09
+
+  clock sys_clk (rise edge)                       0.50       0.50
+  clock network delay (ideal)                     0.00       0.50
+  clock uncertainty                              -0.05       0.45
+  output external delay                          -0.05       0.40
+  data required time                                         0.40
+  ------------------------------------------------------------------
+  data required time                                         0.40
+  data arrival time                                         -0.09
+  ------------------------------------------------------------------
+  slack (MET)                                                0.31
+
+
+1
