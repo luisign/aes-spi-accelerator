@@ -6,9 +6,9 @@ module minisoc_aes_top_tb;
   localparam int TIMEOUT_CYCLES = 3000000; // watchdog (ciclos de sys_clk)
   localparam int MAX_WAIT = 20000; // espera maxima por operacao (ciclos de sys_clk)
 
-  localparam int OVERHEAD_CYC = 16;
-  localparam int PER_BLOCK_CYC = 22;
-  localparam int ERROR_CYC = 4;
+  localparam int OVERHEAD_CYC = 18;
+  localparam int PER_BLOCK_CYC = 47;
+  localparam int ERROR_CYC = 5;
 
   // Sinais e DUTs:
   logic rst_n;
