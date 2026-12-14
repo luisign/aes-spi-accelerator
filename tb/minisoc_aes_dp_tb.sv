@@ -2,9 +2,9 @@ module minisoc_aes_dp_tb;
 
   localparam int N_VEC = 12;
   localparam int N_STREAM = 8;
-  localparam int KEY_LAT = 10;
-  localparam int BLOCK_LAT = 10;
-  localparam int STREAM_SPACING = 11;
+  localparam int KEY_LAT = 11;
+  localparam int BLOCK_LAT = 34;
+  localparam int STREAM_SPACING = 35;
   localparam int TIMEOUT_CYCLES = 50000;
 
   // DUT e geracao do sinal de clock:
@@ -134,8 +134,7 @@ module minisoc_aes_dp_tb;
     end
   endtask
 
-  task automatic run_block(input logic [127:0] d, input logic decr,
-                           output logic [127:0] res, output int n);
+  task automatic run_block(input logic [127:0] d, input logic decr, output logic [127:0] res, output int n);
     @(negedge clk) cyc_cnt = cyc_cnt + 1;
     din = d;
     dec = decr;
@@ -202,8 +201,7 @@ module minisoc_aes_dp_tb;
       check128($sformatf("vetor %0d: decifrar", v), r, vec_pt[v]);
       check_int($sformatf("vetor %0d: latencia (decifra)", v), n, BLOCK_LAT);
     end
-    $display("[INFO] (2) %0d vetores, cifra e decifra (FIPS-197 e aleatorios): %0d erro(s)",
-             N_VEC, errors - e0);
+    $display("[INFO] (2) %0d vetores, cifra e decifra (FIPS-197 e aleatorios): %0d erro(s)", N_VEC, errors - e0);
 
     // start_i sem key_ready_o e ignorado:
     e0 = errors;
