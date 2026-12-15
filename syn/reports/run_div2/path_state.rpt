@@ -1,0 +1,75 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 1
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:11:09 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/u_core/x_q_reg_45_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/u_core/state_q_reg_60_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_dp     70000                 saed32rvt_tt1p05v25c
+  minisoc_aes_inv_mix_columns 8000         saed32rvt_tt1p05v25c
+
+  Point                                                                         Incr       Path
+  ------------------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                                     0.00       0.00
+  clock network delay (ideal)                                                   0.00       0.00
+  u_aes/u_core/x_q_reg_45_/CLK (DFFX2_RVT)                                      0.00 #     0.00 r
+  u_aes/u_core/x_q_reg_45_/Q (DFFX2_RVT)                                        0.10       0.10 r
+  u_aes/u_core/u_inv_mix_columns/state_i[45] (minisoc_aes_inv_mix_columns)      0.00       0.10 r
+  u_aes/u_core/u_inv_mix_columns/U459/A0 (HADDX1_RVT)                           0.32       0.42 r
+  u_aes/u_core/u_inv_mix_columns/U459/SO (HADDX1_RVT)                           0.08       0.49 f
+  u_aes/u_core/u_inv_mix_columns/U116/A1 (XOR2X2_RVT)                           0.04       0.53 f
+  u_aes/u_core/u_inv_mix_columns/U116/Y (XOR2X2_RVT)                            0.07       0.60 r
+  u_aes/u_core/u_inv_mix_columns/U465/B0 (HADDX1_RVT)                           0.03       0.63 r
+  u_aes/u_core/u_inv_mix_columns/U465/SO (HADDX1_RVT)                           0.07       0.70 f
+  u_aes/u_core/u_inv_mix_columns/U466/B0 (HADDX1_RVT)                           0.03       0.73 f
+  u_aes/u_core/u_inv_mix_columns/U466/SO (HADDX1_RVT)                           0.07       0.80 r
+  u_aes/u_core/u_inv_mix_columns/U477/B0 (HADDX1_RVT)                           0.03       0.83 r
+  u_aes/u_core/u_inv_mix_columns/U477/SO (HADDX1_RVT)                           0.07       0.89 f
+  u_aes/u_core/u_inv_mix_columns/U478/A0 (HADDX1_RVT)                           0.03       0.92 f
+  u_aes/u_core/u_inv_mix_columns/U478/SO (HADDX1_RVT)                           0.07       0.99 r
+  u_aes/u_core/u_inv_mix_columns/U503/A0 (HADDX1_RVT)                           0.03       1.01 r
+  u_aes/u_core/u_inv_mix_columns/U503/SO (HADDX1_RVT)                           0.06       1.07 f
+  u_aes/u_core/u_inv_mix_columns/U100/A3 (XOR3X2_RVT)                           0.02       1.09 f
+  u_aes/u_core/u_inv_mix_columns/U100/Y (XOR3X2_RVT)                            0.04       1.13 r
+  u_aes/u_core/u_inv_mix_columns/state_o[60] (minisoc_aes_inv_mix_columns)      0.00       1.13 r
+  u_aes/u_core/U864/A4 (AO22X1_RVT)                                             0.11       1.24 r
+  u_aes/u_core/U864/Y (AO22X1_RVT)                                              0.04       1.28 r
+  u_aes/u_core/U31/A1 (OR2X1_RVT)                                               0.12       1.40 r
+  u_aes/u_core/U31/Y (OR2X1_RVT)                                                0.03       1.43 r
+  u_aes/u_core/state_q_reg_60_/D (DFFARX2_RVT)                                  0.10       1.53 r
+  data arrival time                                                                        1.53
+
+  clock sys_clk (rise edge)                                                     1.00       1.00
+  clock network delay (ideal)                                                   0.00       1.00
+  clock uncertainty                                                            -0.05       0.95
+  u_aes/u_core/state_q_reg_60_/CLK (DFFARX2_RVT)                                0.00       0.95 r
+  library setup time                                                           -0.03       0.92
+  data required time                                                                       0.92
+  ------------------------------------------------------------------------------------------------
+  data required time                                                                       0.92
+  data arrival time                                                                       -1.53
+  ------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                        -0.61
+
+
+1

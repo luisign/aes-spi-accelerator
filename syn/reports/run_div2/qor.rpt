@@ -1,0 +1,122 @@
+ 
+****************************************
+Report : qor
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:11:08 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               2.00
+  Critical Path Length:          0.22
+  Critical Path Slack:           0.04
+  Critical Path Clk Period:      0.50
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'mem_clk'
+  -----------------------------------
+  Levels of Logic:               1.00
+  Critical Path Length:          0.00
+  Critical Path Slack:           1.95
+  Critical Path Clk Period:      5.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'spi_sclk'
+  -----------------------------------
+  Levels of Logic:               1.00
+  Critical Path Length:          2.41
+  Critical Path Slack:           5.54
+  Critical Path Clk Period:     40.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'sys_clk'
+  -----------------------------------
+  Levels of Logic:              13.00
+  Critical Path Length:          1.54
+  Critical Path Slack:          -0.62
+  Critical Path Clk Period:      1.00
+  Total Negative Slack:       -952.17
+  No. of Violating Paths:     2715.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         46
+  Hierarchical Port Count:       3858
+  Leaf Cell Count:              28136
+  Buf/Inv Cell Count:            2558
+  Buf Cell Count:                 477
+  Inv Cell Count:                2081
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     23521
+  Sequential Cell Count:         4615
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    52695.233960
+  Noncombinational Area: 31245.480799
+  Buf/Inv Area:           3646.712310
+  Total Buffer Area:           984.05
+  Total Inverter Area:        2662.67
+  Macro/Black Box Area:      0.000000
+  Net Area:              29610.791039
+  -----------------------------------
+  Cell Area:             83940.714759
+  Design Area:          113551.505798
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         28745
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: srv-microeletronica3
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    6.56
+  Logic Optimization:                  7.49
+  Mapping Optimization:               21.88
+  -----------------------------------------
+  Overall Compile Time:               98.88
+  Overall Compile Wall Clock Time:   100.70
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.62  TNS: 952.17  Number of Violating Paths: 2715
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

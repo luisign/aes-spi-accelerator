@@ -1,0 +1,193 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -group sys_clk
+        -max_paths 3
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:11:09 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/u_core/state_q_reg_113_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/u_core/mid_d_q_reg_82_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+  minisoc_aes_inv_sbox_10 8000             saed32rvt_tt1p05v25c
+  minisoc_aes_dp     70000                 saed32rvt_tt1p05v25c
+
+  Point                                                                                          Incr       Path
+  -----------------------------------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                                                      0.00       0.00
+  clock network delay (ideal)                                                                    0.00       0.00
+  u_aes/u_core/state_q_reg_113_/CLK (DFFARX2_RVT)                                                0.00 #     0.00 r
+  u_aes/u_core/state_q_reg_113_/Q (DFFARX2_RVT)                                                  0.12       0.12 f
+  u_aes/u_core/u_inv_sub_bytes/state_i[81] (minisoc_aes_inv_sub_bytes)                           0.00       0.12 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/data_i[1] (minisoc_aes_inv_sbox_10)      0.00       0.12 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U46/A2 (OR2X2_RVT)                       0.60       0.72 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U46/Y (OR2X2_RVT)                        0.04       0.76 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U47/A (INVX0_RVT)                        0.01       0.78 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U47/Y (INVX0_RVT)                        0.02       0.79 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U48/A2 (NAND2X0_RVT)                     0.01       0.80 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U48/Y (NAND2X0_RVT)                      0.03       0.83 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U49/A (INVX0_RVT)                        0.02       0.85 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U49/Y (INVX0_RVT)                        0.03       0.88 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U157/A2 (NAND2X0_RVT)                    0.01       0.89 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U157/Y (NAND2X0_RVT)                     0.05       0.94 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U158/A2 (NAND2X0_RVT)                    0.01       0.95 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U158/Y (NAND2X0_RVT)                     0.06       1.02 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U163/A2 (NOR4X1_RVT)                     0.02       1.03 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U163/Y (NOR4X1_RVT)                      0.08       1.12 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U339/A1 (NAND2X0_RVT)                    0.02       1.14 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U339/Y (NAND2X0_RVT)                     0.03       1.16 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U341/A3 (NOR4X1_RVT)                     0.01       1.18 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U341/Y (NOR4X1_RVT)                      0.06       1.23 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U342/A1 (NAND4X0_RVT)                    0.02       1.25 f
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U342/Y (NAND4X0_RVT)                     0.02       1.27 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U343/A4 (AO22X1_RVT)                     0.01       1.28 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U343/Y (AO22X1_RVT)                      0.04       1.32 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U344/A5 (AO221X1_RVT)                    0.01       1.34 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U344/Y (AO221X1_RVT)                     0.04       1.38 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U345/A5 (AO221X1_RVT)                    0.01       1.39 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/U345/Y (AO221X1_RVT)                     0.04       1.44 r
+  u_aes/u_core/u_inv_sub_bytes/g_inv_sbox_5__u_inv_sbox/data_o[2] (minisoc_aes_inv_sbox_10)      0.00       1.44 r
+  u_aes/u_core/u_inv_sub_bytes/state_o[82] (minisoc_aes_inv_sub_bytes)                           0.00       1.44 r
+  u_aes/u_core/mid_d_q_reg_82_/D (DFFX1_RVT)                                                     0.10       1.54 r
+  data arrival time                                                                                         1.54
+
+  clock sys_clk (rise edge)                                                                      1.00       1.00
+  clock network delay (ideal)                                                                    0.00       1.00
+  clock uncertainty                                                                             -0.05       0.95
+  u_aes/u_core/mid_d_q_reg_82_/CLK (DFFX1_RVT)                                                   0.00       0.95 r
+  library setup time                                                                            -0.03       0.92
+  data required time                                                                                        0.92
+  -----------------------------------------------------------------------------------------------------------------
+  data required time                                                                                        0.92
+  data arrival time                                                                                        -1.54
+  -----------------------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                                         -0.62
+
+
+  Startpoint: u_aes/cap_q_reg_0_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/ctr_q_reg_39_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock sys_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  u_aes/cap_q_reg_0_/CLK (DFFASX1_RVT)      0.00 #     0.00 r
+  u_aes/cap_q_reg_0_/Q (DFFASX1_RVT)        0.10       0.10 r
+  u_aes/U144/A (INVX1_RVT)                  0.25       0.35 r
+  u_aes/U144/Y (INVX1_RVT)                  0.04       0.39 f
+  u_aes/U145/A3 (AND3X2_RVT)                0.33       0.72 f
+  u_aes/U145/Y (AND3X2_RVT)                 0.08       0.80 f
+  u_aes/U156/A1 (AO221X1_RVT)               0.23       1.03 f
+  u_aes/U156/Y (AO221X1_RVT)                0.06       1.09 f
+  u_aes/U157/A3 (OAI221X1_RVT)              0.15       1.24 f
+  u_aes/U157/Y (OAI221X1_RVT)               0.06       1.30 r
+  u_aes/U120/A3 (NAND3X0_RVT)               0.11       1.41 r
+  u_aes/U120/Y (NAND3X0_RVT)                0.03       1.43 f
+  u_aes/ctr_q_reg_39_/D (DFFX2_RVT)         0.11       1.55 f
+  data arrival time                                    1.55
+
+  clock sys_clk (rise edge)                 1.00       1.00
+  clock network delay (ideal)               0.00       1.00
+  clock uncertainty                        -0.05       0.95
+  u_aes/ctr_q_reg_39_/CLK (DFFX2_RVT)       0.00       0.95 r
+  library setup time                       -0.03       0.92
+  data required time                                   0.92
+  ------------------------------------------------------------
+  data required time                                   0.92
+  data arrival time                                   -1.55
+  ------------------------------------------------------------
+  slack (VIOLATED)                                    -0.62
+
+
+  Startpoint: u_aes/u_core/state_q_reg_52_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/u_core/mid_e_q_reg_82_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+  minisoc_aes_sbox_6 8000                  saed32rvt_tt1p05v25c
+  minisoc_aes_dp     70000                 saed32rvt_tt1p05v25c
+
+  Point                                                                         Incr       Path
+  ------------------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                                     0.00       0.00
+  clock network delay (ideal)                                                   0.00       0.00
+  u_aes/u_core/state_q_reg_52_/CLK (DFFARX2_RVT)                                0.00 #     0.00 r
+  u_aes/u_core/state_q_reg_52_/Q (DFFARX2_RVT)                                  0.13       0.13 f
+  u_aes/u_core/u_sub_bytes/state_i[52] (minisoc_aes_sub_bytes)                  0.00       0.13 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/data_i[4] (minisoc_aes_sbox_6)      0.00       0.13 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U50/A (INVX0_RVT)                   0.55       0.68 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U50/Y (INVX0_RVT)                   0.05       0.73 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U31/A2 (NAND3X0_RVT)                0.02       0.75 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U31/Y (NAND3X0_RVT)                 0.05       0.80 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U51/A (INVX1_RVT)                   0.02       0.82 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U51/Y (INVX1_RVT)                   0.05       0.87 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U102/A1 (NAND2X0_RVT)               0.02       0.89 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U102/Y (NAND2X0_RVT)                0.06       0.95 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U34/A3 (AND4X1_RVT)                 0.02       0.97 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U34/Y (AND4X1_RVT)                  0.08       1.04 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U30/A4 (AND4X1_RVT)                 0.01       1.05 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U30/Y (AND4X1_RVT)                  0.06       1.12 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U16/A1 (AND4X1_RVT)                 0.01       1.13 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U16/Y (AND4X1_RVT)                  0.05       1.18 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U27/A2 (AND4X1_RVT)                 0.01       1.19 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U27/Y (AND4X1_RVT)                  0.05       1.24 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U23/A3 (NAND3X0_RVT)                0.01       1.25 f
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U23/Y (NAND3X0_RVT)                 0.02       1.27 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U343/A2 (AO22X1_RVT)                0.01       1.28 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U343/Y (AO22X1_RVT)                 0.05       1.33 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U21/A3 (OR3X1_RVT)                  0.01       1.35 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U21/Y (OR3X1_RVT)                   0.04       1.38 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U344/A5 (AO221X1_RVT)               0.01       1.40 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/U344/Y (AO221X1_RVT)                0.04       1.44 r
+  u_aes/u_core/u_sub_bytes/g_sbox_9__u_sbox/data_o[2] (minisoc_aes_sbox_6)      0.00       1.44 r
+  u_aes/u_core/u_sub_bytes/state_o[50] (minisoc_aes_sub_bytes)                  0.00       1.44 r
+  u_aes/u_core/mid_e_q_reg_82_/D (DFFX1_RVT)                                    0.10       1.54 r
+  data arrival time                                                                        1.54
+
+  clock sys_clk (rise edge)                                                     1.00       1.00
+  clock network delay (ideal)                                                   0.00       1.00
+  clock uncertainty                                                            -0.05       0.95
+  u_aes/u_core/mid_e_q_reg_82_/CLK (DFFX1_RVT)                                  0.00       0.95 r
+  library setup time                                                           -0.03       0.92
+  data required time                                                                       0.92
+  ------------------------------------------------------------------------------------------------
+  data required time                                                                       0.92
+  data arrival time                                                                       -1.54
+  ------------------------------------------------------------------------------------------------
+  slack (VIOLATED)                                                                        -0.62
+
+
+1

@@ -1,0 +1,21 @@
+ 
+****************************************
+check_design summary:
+Version:     X-2025.06-SP2
+Date:        Mon Dec 14 14:11:08 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                      2
+    Unconnected ports (LINT-28)                                     2
+
+Designs                                                             2
+    Black box (LINT-55)                                             2
+--------------------------------------------------------------------------------
+
+Warning: In design 'minisoc_spi', port 'aes_start_o' is not connected to any nets. (LINT-28)
+Warning: In design 'minisoc_aes_dp', port 'busy_o' is not connected to any nets. (LINT-28)
+Information: Design 'minisoc_memory' does not contain any cells or nets. (LINT-55)
+Information: Design 'minisoc_pll_mock' does not contain any cells or nets. (LINT-55)
+1
