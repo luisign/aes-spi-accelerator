@@ -1,0 +1,62 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 1
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:12:49 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/post_q_reg_2_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/blk_out_q_reg_92_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+
+  Point                                      Incr       Path
+  -------------------------------------------------------------
+  clock sys_clk (rise edge)                  0.00       0.00
+  clock network delay (ideal)                0.00       0.00
+  u_aes/post_q_reg_2_/CLK (DFFARX1_RVT)      0.00 #     0.00 r
+  u_aes/post_q_reg_2_/QN (DFFARX1_RVT)       0.07       0.07 f
+  u_aes/U1950/A2 (AND2X1_RVT)                0.17       0.25 f
+  u_aes/U1950/Y (AND2X1_RVT)                 0.07       0.31 f
+  u_aes/U1964/A (INVX0_RVT)                  0.45       0.77 f
+  u_aes/U1964/Y (INVX0_RVT)                  0.02       0.79 r
+  u_aes/U1965/A (INVX0_RVT)                  0.12       0.91 r
+  u_aes/U1965/Y (INVX0_RVT)                  0.07       0.97 f
+  u_aes/U1966/A2 (AO22X1_RVT)                0.43       1.40 f
+  u_aes/U1966/Y (AO22X1_RVT)                 0.06       1.47 f
+  u_aes/U1967/A3 (AO21X1_RVT)                0.11       1.58 f
+  u_aes/U1967/Y (AO21X1_RVT)                 0.03       1.60 f
+  u_aes/blk_out_q_reg_92_/D (DFFX1_RVT)      0.11       1.72 f
+  data arrival time                                     1.72
+
+  clock sys_clk (rise edge)                  2.00       2.00
+  clock network delay (ideal)                0.00       2.00
+  clock uncertainty                         -0.05       1.95
+  u_aes/blk_out_q_reg_92_/CLK (DFFX1_RVT)     0.00      1.95 r
+  library setup time                        -0.02       1.93
+  data required time                                    1.93
+  -------------------------------------------------------------
+  data required time                                    1.93
+  data arrival time                                    -1.72
+  -------------------------------------------------------------
+  slack (MET)                                           0.21
+
+
+1

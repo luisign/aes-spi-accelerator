@@ -1,0 +1,19 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:12:49 2026
+****************************************
+
+
+   max_leakage_power
+
+                             Required        Actual
+   Design                   Leakage Power  Leakage Power     Slack
+   -----------------------------------------------------------------
+   minisoc_top                  0.00       9447687168.00  -9447687168.00 (VIOLATED)
+
+
+1

@@ -1,0 +1,151 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -group sys_clk
+        -max_paths 3
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:12:49 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/cap_q_reg_1_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/chain_q_reg_33_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock sys_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  u_aes/cap_q_reg_1_/CLK (DFFASX1_RVT)      0.00 #     0.00 r
+  u_aes/cap_q_reg_1_/Q (DFFASX1_RVT)        0.10       0.10 r
+  u_aes/U273/A2 (NOR2X0_RVT)                0.29       0.39 r
+  u_aes/U273/Y (NOR2X0_RVT)                 0.07       0.46 f
+  u_aes/U13/A3 (NOR3X0_RVT)                 0.38       0.84 f
+  u_aes/U13/Y (NOR3X0_RVT)                  0.07       0.91 r
+  u_aes/U11/A (NBUFFX2_RVT)                 0.33       1.24 r
+  u_aes/U11/Y (NBUFFX2_RVT)                 0.04       1.28 r
+  u_aes/U1719/A3 (AO22X1_RVT)               0.30       1.58 r
+  u_aes/U1719/Y (AO22X1_RVT)                0.04       1.61 r
+  u_aes/U1720/A2 (OR2X1_RVT)                0.14       1.76 r
+  u_aes/U1720/Y (OR2X1_RVT)                 0.03       1.79 r
+  u_aes/chain_q_reg_33_/D (DFFX1_RVT)       0.11       1.90 r
+  data arrival time                                    1.90
+
+  clock sys_clk (rise edge)                 2.00       2.00
+  clock network delay (ideal)               0.00       2.00
+  clock uncertainty                        -0.05       1.95
+  u_aes/chain_q_reg_33_/CLK (DFFX1_RVT)     0.00       1.95 r
+  library setup time                       -0.03       1.92
+  data required time                                   1.92
+  ------------------------------------------------------------
+  data required time                                   1.92
+  data arrival time                                   -1.90
+  ------------------------------------------------------------
+  slack (MET)                                          0.02
+
+
+  Startpoint: u_aes/cap_q_reg_1_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/chain_q_reg_36_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock sys_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  u_aes/cap_q_reg_1_/CLK (DFFASX1_RVT)      0.00 #     0.00 r
+  u_aes/cap_q_reg_1_/Q (DFFASX1_RVT)        0.10       0.10 r
+  u_aes/U273/A2 (NOR2X0_RVT)                0.29       0.39 r
+  u_aes/U273/Y (NOR2X0_RVT)                 0.07       0.46 f
+  u_aes/U13/A3 (NOR3X0_RVT)                 0.38       0.84 f
+  u_aes/U13/Y (NOR3X0_RVT)                  0.07       0.91 r
+  u_aes/U12/A (NBUFFX2_RVT)                 0.33       1.24 r
+  u_aes/U12/Y (NBUFFX2_RVT)                 0.04       1.28 r
+  u_aes/U1725/A3 (AO22X1_RVT)               0.30       1.58 r
+  u_aes/U1725/Y (AO22X1_RVT)                0.04       1.61 r
+  u_aes/U1726/A2 (OR2X1_RVT)                0.14       1.76 r
+  u_aes/U1726/Y (OR2X1_RVT)                 0.03       1.79 r
+  u_aes/chain_q_reg_36_/D (DFFX1_RVT)       0.11       1.90 r
+  data arrival time                                    1.90
+
+  clock sys_clk (rise edge)                 2.00       2.00
+  clock network delay (ideal)               0.00       2.00
+  clock uncertainty                        -0.05       1.95
+  u_aes/chain_q_reg_36_/CLK (DFFX1_RVT)     0.00       1.95 r
+  library setup time                       -0.03       1.92
+  data required time                                   1.92
+  ------------------------------------------------------------
+  data required time                                   1.92
+  data arrival time                                   -1.90
+  ------------------------------------------------------------
+  slack (MET)                                          0.02
+
+
+  Startpoint: u_aes/cap_q_reg_1_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/chain_q_reg_38_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    140000                saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock sys_clk (rise edge)                 0.00       0.00
+  clock network delay (ideal)               0.00       0.00
+  u_aes/cap_q_reg_1_/CLK (DFFASX1_RVT)      0.00 #     0.00 r
+  u_aes/cap_q_reg_1_/Q (DFFASX1_RVT)        0.10       0.10 r
+  u_aes/U273/A2 (NOR2X0_RVT)                0.29       0.39 r
+  u_aes/U273/Y (NOR2X0_RVT)                 0.07       0.46 f
+  u_aes/U13/A3 (NOR3X0_RVT)                 0.38       0.84 f
+  u_aes/U13/Y (NOR3X0_RVT)                  0.07       0.91 r
+  u_aes/U11/A (NBUFFX2_RVT)                 0.33       1.24 r
+  u_aes/U11/Y (NBUFFX2_RVT)                 0.04       1.28 r
+  u_aes/U1728/A3 (AO22X1_RVT)               0.30       1.58 r
+  u_aes/U1728/Y (AO22X1_RVT)                0.04       1.61 r
+  u_aes/U1729/A2 (OR2X1_RVT)                0.14       1.76 r
+  u_aes/U1729/Y (OR2X1_RVT)                 0.03       1.79 r
+  u_aes/chain_q_reg_38_/D (DFFX1_RVT)       0.11       1.90 r
+  data arrival time                                    1.90
+
+  clock sys_clk (rise edge)                 2.00       2.00
+  clock network delay (ideal)               0.00       2.00
+  clock uncertainty                        -0.05       1.95
+  u_aes/chain_q_reg_38_/CLK (DFFX1_RVT)     0.00       1.95 r
+  library setup time                       -0.03       1.92
+  data required time                                   1.92
+  ------------------------------------------------------------
+  data required time                                   1.92
+  data arrival time                                   -1.90
+  ------------------------------------------------------------
+  slack (MET)                                          0.02
+
+
+1
