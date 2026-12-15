@@ -1,0 +1,69 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 1
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Mon Dec 14 14:14:22 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/u_core/x_q_reg_82_
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/u_core/state_q_reg_77_
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_dp     70000                 saed32rvt_tt1p05v25c
+  minisoc_aes_inv_mix_columns 8000         saed32rvt_tt1p05v25c
+
+  Point                                                                         Incr       Path
+  ------------------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                                     0.00       0.00
+  clock network delay (ideal)                                                   0.00       0.00
+  u_aes/u_core/x_q_reg_82_/CLK (DFFX2_RVT)                                      0.00 #     0.00 r
+  u_aes/u_core/x_q_reg_82_/Q (DFFX2_RVT)                                        0.11       0.11 r
+  u_aes/u_core/u_inv_mix_columns/state_i[82] (minisoc_aes_inv_mix_columns)      0.00       0.11 r
+  u_aes/u_core/u_inv_mix_columns/U139/A (FADDX1_RVT)                            0.75       0.86 r
+  u_aes/u_core/u_inv_mix_columns/U139/S (FADDX1_RVT)                            0.10       0.96 f
+  u_aes/u_core/u_inv_mix_columns/U140/A (INVX0_RVT)                             0.02       0.98 f
+  u_aes/u_core/u_inv_mix_columns/U140/Y (INVX0_RVT)                             0.02       1.00 r
+  u_aes/u_core/u_inv_mix_columns/U149/A2 (AO22X1_RVT)                           0.01       1.01 r
+  u_aes/u_core/u_inv_mix_columns/U149/Y (AO22X1_RVT)                            0.06       1.07 r
+  u_aes/u_core/u_inv_mix_columns/U374/CI (FADDX1_RVT)                           0.04       1.11 r
+  u_aes/u_core/u_inv_mix_columns/U374/S (FADDX1_RVT)                            0.10       1.21 f
+  u_aes/u_core/u_inv_mix_columns/U377/B (FADDX1_RVT)                            0.05       1.26 f
+  u_aes/u_core/u_inv_mix_columns/U377/S (FADDX1_RVT)                            0.08       1.34 r
+  u_aes/u_core/u_inv_mix_columns/state_o[77] (minisoc_aes_inv_mix_columns)      0.00       1.34 r
+  u_aes/u_core/U879/A4 (AO22X1_RVT)                                             0.11       1.45 r
+  u_aes/u_core/U879/Y (AO22X1_RVT)                                              0.04       1.48 r
+  u_aes/u_core/U881/A1 (OR2X1_RVT)                                              0.12       1.60 r
+  u_aes/u_core/U881/Y (OR2X1_RVT)                                               0.03       1.63 r
+  u_aes/u_core/state_q_reg_77_/D (DFFARX1_RVT)                                  0.10       1.74 r
+  data arrival time                                                                        1.74
+
+  clock sys_clk (rise edge)                                                     4.00       4.00
+  clock network delay (ideal)                                                   0.00       4.00
+  clock uncertainty                                                            -0.05       3.95
+  u_aes/u_core/state_q_reg_77_/CLK (DFFARX1_RVT)                                0.00       3.95 r
+  library setup time                                                           -0.03       3.92
+  data required time                                                                       3.92
+  ------------------------------------------------------------------------------------------------
+  data required time                                                                       3.92
+  data arrival time                                                                       -1.74
+  ------------------------------------------------------------------------------------------------
+  slack (MET)                                                                              2.19
+
+
+1
